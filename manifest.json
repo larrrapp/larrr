@@ -1,0 +1,12 @@
+{
+  "background_color": "#47e4c9",
+  "description": "LARRR - Babban dandalin sada zumunta, waka, bidiyo, AI, da kasuwanci.",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "LARRR",
+  "orientation": "any",
+  "scope": "/larrr/",
+  "short_name": "LARRR",
+  "start_url": "/larrr/",
+  "theme_color": "#090d16"
+}
