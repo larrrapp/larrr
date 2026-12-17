@@ -1,12 +1,24 @@
 {
-  "background_color": "#47e4c9",
-  "description": "LARRR - Babban dandalin sada zumunta, waka, bidiyo, AI, da kasuwanci.",
-  "dir": "ltr",
-  "display": "standalone",
   "name": "LARRR",
-  "orientation": "any",
-  "scope": "/larrr/",
   "short_name": "LARRR",
+  "description": "LARRR - Babban dandalin sada zumunta, waka, bidiyo, AI, da kasuwanci.",
   "start_url": "/larrr/",
-  "theme_color": "#090d16"
+  "scope": "/larrr/",
+  "display": "standalone",
+  "background_color": "#47e4c9",
+  "theme_color": "#090d16",
+  "orientation": "any",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "ADABEC47-E71F-4408-A48B-427FCB36CF38.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "ADABEC47-E71F-4408-A48B-427FCB36CF38.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }
