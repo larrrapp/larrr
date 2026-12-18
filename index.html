@@ -1,301 +1,456 @@
-profil{ display: flex; align-items: center; gap: 12px; }
-    .avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; background: #1e293b; border: 2px solid #0b6efd; flex-shrink: 0; }
-    .box { background: #0d1320; border: 1px solid #26344d; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
-    .social-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
-    .social-btn { display: block; text-align: center; padding: 10px; border-radius: 10px; background: #1a2438; border: 1px solid #2b3a55; color: #fff; text-decoration: none; font-weight: 700; font-size: 13px; }
-    .msg { margin: 8px 0 0 0; font-size: 13px; color: #7dd3fc; line-height: 1.45; }
-    .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; display: flex; justify-content: space-around; background: #121826; border-top: 1px solid #222c40; padding: 8px 6px; }
-    .nav-btn { background: transparent; color: #94a3b8; padding: 6px 8px; font-size: 12px; border-radius: 10px; flex: 1; }
-    .nav-btn.active { background: #1b2840; color: #fff; }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-    .app-hidden { display: none; }
+<!DOCTYPE html>
+<html lang="ha">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#7c3aed">
+  <title>LARRR — Studio &amp; App</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    body {
+      margin: 0;
+      padding: 0 0 84px 0;
+      background: radial-gradient(circle at top, #1d1638 0%, #0b0e17 55%);
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(15, 20, 36, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #2b3252;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 18px; letter-spacing: 0.4px; }
+    .logo {
+      width: 36px; height: 36px; border-radius: 12px;
+      background: linear-gradient(135deg, #7c3aed, #06b6d4, #10b981);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 900; box-shadow: 0 6px 18px rgba(124, 58, 237, 0.35);
+    }
+    .pill {
+      font-size: 12px; padding: 5px 10px; border-radius: 999px;
+      background: #17253b; border: 1px solid #2c4c7e; color: #67e8f9; font-weight: 700;
+    }
+    .container { max-width: 780px; margin: 0 auto; padding: 14px; }
+    .card {
+      background: rgba(20, 27, 45, 0.95);
+      border: 1px solid #2a3554;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+    }
+    .title { margin: 0 0 10px 0; font-size: 16px; font-weight: 800; color: #fff; }
+    .sub { margin: 10px 0 6px 0; font-size: 13px; color: #cbd5e1; }
+    input, textarea, select, button { font-size: 14px; border-radius: 12px; }
+    input, textarea, select {
+      width: 100%; padding: 11px 12px; margin-bottom: 10px;
+      background: #0b101d; color: #f8fafc; border: 1px solid #303d61;
+    }
+    textarea { min-height: 76px; resize: vertical; }
+    button {
+      padding: 11px 14px; border: none; font-weight: 800; cursor: pointer;
+      background: linear-gradient(135deg, #7c3aed, #2563eb); color: #fff;
+    }
+    button.alt { background: #1e293b; border: 1px solid #3b4968; color: #e2e8f0; }
+    button.ok { background: linear-gradient(135deg, #059669, #0d9488); }
+    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    .avatar { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; border: 2px solid #7c3aed; background: #1e293b; }
+    .status-item {
+      background: #0d1322; border: 1px solid #263352; border-radius: 16px;
+      padding: 12px; margin-bottom: 12px;
+    }
+    .status-img { width: 100%; max-height: 360px; object-fit: cover; border-radius: 12px; margin-top: 8px; }
+    .status-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #94a3b8; }
+    canvas {
+      width: 100%; max-height: 380px; border-radius: 14px;
+      background: #090d16; border: 1px solid #334155; display: block; margin: 10px 0;
+    }
+    .chat-box { max-height: 340px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
+    .bubble { padding: 11px 13px; border-radius: 14px; font-size: 14px; line-height: 1.45; max-width: 88%; white-space: pre-wrap; }
+    .bubble.user { align-self: flex-end; background: #4f46e5; color: #fff; }
+    .bubble.ai { align-self: flex-start; background: #162036; border: 1px solid #2d3e63; color: #e2e8f0; }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .chip { padding: 7px 11px; border-radius: 999px; font-size: 12px; background: #182238; border: 1px solid #314369; color: #c4b5fd; cursor: pointer; }
+    .social-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .social-link {
+      text-align: center; padding: 11px 8px; border-radius: 12px;
+      background: #172136; border: 1px solid #2d3b5c; color: #fff; text-decoration: none; font-weight: 700; font-size: 13px;
+    }
+    .tab { display: none; }
+    .tab.active { display: block; }
+    .msg { font-size: 13px; color: #67e8f9; margin: 6px 0 0 0; }
+    .bottom-nav {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+      display: flex; justify-content: space-around;
+      background: rgba(13, 18, 32, 0.96); border-top: 1px solid #293352; padding: 7px 4px;
+    }
+    .nav-btn {
+      flex: 1; background: transparent; color: #94a3b8; padding: 6px 4px;
+      font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 2px; border-radius: 12px;
+    }
+    .nav-btn.active { background: rgba(124, 58, 237, 0.22); color: #fff; border: 1px solid rgba(139, 92, 246, 0.45); }
+    .nav-ic { font-size: 16px; line-height: 1; }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <div class="brand-badge">L</div>
-      <span>LARRR • Kyauta</span>
+      <div class="logo">L</div>
+      <span>LARRR</span>
     </div>
-    <span id="netStatus" class="net-pill">Online</span>
+    <span id="netPill" class="pill">Kyauta • Online</span>
   </header>
 
   <div class="container">
-    <!-- KULLEN APP NA ZAƁI (PIN) -->
-    <section id="pinLockBox" class="card app-hidden">
-      <h2 class="section-title">Saka PIN na App ɗin LARRR</h2>
-      <p class="msg" style="margin-bottom:10px; color:#cbd5e1;">(Babu haɗi da PIN ɗin SIM/waya kai tsaye; PIN na cikin app ne kawai.)</p>
-      <input type="password" id="pinInput" inputmode="numeric" placeholder="Saka PIN ɗinka..." />
-      <div class="grid-2">
-        <button type="button" onclick="larrrUnlockPin()">Buɗe Da PIN</button>
-        <button type="button" class="sec" onclick="larrrSkipLock()">Shiga Kai Tsaye (Kyauta)</button>
+    <section id="tab-home" class="tab active">
+      <div class="card">
+        <div class="row">
+          <img id="avatarImg" class="avatar" src="" alt="Profile">
+          <div style="flex:1;">
+            <div id="profileNameText" style="font-size:17px; font-weight:900;">DAN KANO ONTOP</div>
+            <div style="font-size:12px; color:#94a3b8;">Studio &amp; Creator Hub • 100% Kyauta</div>
+          </div>
+        </div>
+        <div class="sub">Gyara suna ko hoton profile:</div>
+        <input id="profileNameInput" type="text" placeholder="Sunan profile...">
+        <input id="profilePhotoInput" type="file" accept="image/*">
+        <button class="alt" onclick="saveProfile()">Ajiye Profile</button>
+        <p id="profileMsg" class="msg"></p>
       </div>
-      <p id="pinMsg" class="msg"></p>
+
+      <div class="card">
+        <h3 class="title">Bincike Mai Amsa (Search)</h3>
+        <input id="searchInput" type="text" placeholder="Rubuta tambaya ko abin da kake nema...">
+        <button onclick="runSearch()">Bincika Yanzu</button>
+        <div id="searchOutput" class="status-item" style="display:none; margin-top:10px;"></div>
+      </div>
+
+      <div class="card">
+        <h3 class="title">Dandalin Sada Zumunta</h3>
+        <div class="social-grid">
+          <a class="social-link" href="https://www.tiktok.com" target="_blank" rel="noopener">TikTok</a>
+          <a class="social-link" href="https://audiomack.com" target="_blank" rel="noopener">Audiomack</a>
+          <a class="social-link" href="https://www.youtube.com" target="_blank" rel="noopener">YouTube</a>
+          <a class="social-link" href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a>
+          <a class="social-link" href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a>
+          <a class="social-link" href="https://www.whatsapp.com" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
     </section>
 
-    <!-- BABBAN APP (YANA BUƊEWA KAI TSAye) -->
-    <main id="mainApp">
-      <section class="card">
-        <div class="profile-row">
-          <img id="pAvatar" class="avatar" src="" alt="Profile" />
-          <div style="flex:1;">
-            <div id="pNameDisplay" style="font-size:17px; font-weight:800;">DAN KANO ONTOP</div>
-            <div style="font-size:12px; color:#94a3b8; margin-top:2px;">Kyauta 100% • Babu biyan kuɗi</div>
+    <section id="tab-status" class="tab">
+      <div class="card">
+        <h3 class="title">Ɗora Status Mai Hoto (Kyauta)</h3>
+        <textarea id="statusText" placeholder="Rubuta abin da ke ranka, waƙa, ko sanarwa..."></textarea>
+        <label class="sub" style="display:block;">Zaɓi hoto don Status:</label>
+        <input id="statusPhoto" type="file" accept="image/*">
+        <button class="ok" onclick="addStatus()" style="width:100%;">Wallafa Status</button>
+        <p id="statusMsg" class="msg"></p>
+      </div>
+      <div id="statusFeed"></div>
+    </section>
+
+    <section id="tab-edit" class="tab">
+      <div class="card">
+        <h3 class="title">LARRR Photo Editor</h3>
+        <input id="editPhotoInput" type="file" accept="image/*">
+        <canvas id="editCanvas" width="600" height="360"></canvas>
+
+        <div class="grid-2">
+          <div>
+            <label class="sub" style="display:block;">Haske (Brightness): <span id="bVal">100%</span></label>
+            <input id="brightRange" type="range" min="40" max="160" value="100" oninput="renderCanvas()">
           </div>
-          <button type="button" class="sec" onclick="larrrShowLock()">Kulle App</button>
+          <div>
+            <label class="sub" style="display:block;">Contrast: <span id="cVal">100%</span></label>
+            <input id="contrastRange" type="range" min="40" max="180" value="100" oninput="renderCanvas()">
+          </div>
         </div>
-      </section>
 
-      <div id="tab-home" class="tab-panel active">
-        <section class="card">
-          <h3 class="section-title">Profile &amp; Ɗora Abu (Kyauta)</h3>
-          <input type="text" id="pNameInput" placeholder="Rubuta sunanka..." />
-          <label class="sub-title" style="display:block;">Zaɓi hoton profile:</label>
-          <input type="file" id="pPhotoInput" accept="image/*" />
-          <button type="button" onclick="larrrSaveProfile()">Ajiye Profile</button>
-          <p id="profileMsg" class="msg"></p>
-
-          <h4 class="sub-title">Ɗora Waƙa / Post / Talla (Kyauta)</h4>
-          <input type="text" id="quickPostInput" placeholder="Rubuta sunan waƙa, post, ko talla..." />
-          <button type="button" class="success" onclick="larrrQuickPost()">Ɗora Kyauta Yanzu</button>
-          <p id="quickPostMsg" class="msg"></p>
-        </section>
-
-        <section class="card">
-          <h3 class="section-title">Bincike (Search)</h3>
-          <input type="text" id="searchInput" placeholder="Rubuta abin da kake nema a Google / YouTube..." />
-          <button type="button" onclick="larrrSearch()">Bincika</button>
-          <div id="searchResults" class="msg"></div>
-        </section>
-
-        <section class="card">
-          <h3 class="section-title">Dandalin Sada Zumunta</h3>
-          <div class="social-grid">
-            <a class="social-btn" href="https://www.tiktok.com" target="_blank" rel="noopener">TikTok</a>
-            <a class="social-btn" href="https://www.whatsapp.com" target="_blank" rel="noopener">WhatsApp</a>
-            <a class="social-btn" href="https://www.youtube.com" target="_blank" rel="noopener">YouTube</a>
-            <a class="social-btn" href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a>
-            <a class="social-btn" href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a>
-            <a class="social-btn" href="https://audiomack.com" target="_blank" rel="noopener">Audiomack</a>
-          </div>
-        </section>
+        <input id="overlayText" type="text" placeholder="Rubuta rubutu a kan hoto (misali: DAN KANO ONTOP)...">
+        <div class="grid-2">
+          <button class="alt" onclick="toggleGray()">Baki &amp; Fari</button>
+          <button class="alt" onclick="flipPhoto()">Juya Hoto (Flip)</button>
+          <button onclick="renderCanvas()">Saka Rubutu A Hoto</button>
+          <button class="ok" onclick="downloadPhoto()">Ajiye / Sauke Hoto</button>
+        </div>
+        <p id="editMsg" class="msg"></p>
       </div>
+    </section>
 
-      <div id="tab-share" class="tab-panel">
-        <section class="card">
-          <h3 class="section-title">LARRR Share — Turawa &amp; Karɓa (Kyauta)</h3>
-          <div class="grid-2">
-            <div class="box">
-              <h4 class="sub-title" style="margin-top:0;">Send (Samar da Code)</h4>
-              <input type="file" id="sendFileInput" />
-              <button type="button" onclick="larrrGenCode()" style="width:100%;">Samar Da Room Code</button>
-              <p id="genCodeResult" class="msg"></p>
-              <button type="button" class="sec" id="copyRoomCodeBtn" onclick="larrrCopyRoom()" style="display:none; width:100%; margin-top:8px;">Kwafi Room Code</button>
-            </div>
-            <div class="box">
-              <h4 class="sub-title" style="margin-top:0;">Receive (Saka Code)</h4>
-              <input type="text" id="recvCodeInput" placeholder="Misali: LR-4821" />
-              <button type="button" class="success" onclick="larrrRecv()" style="width:100%;">Karɓi Fayil</button>
-              <p id="recvResult" class="msg"></p>
-            </div>
-          </div>
-          <button type="button" class="sec" onclick="larrrBT()" style="width:100%;">Turi Ta Bluetooth</button>
-          <p id="btMsg" class="msg"></p>
-        </section>
+    <section id="tab-ai" class="tab">
+      <div class="card">
+        <h3 class="title">LARRR AI (Tambaya &amp; Rubutu)</h3>
+        <div class="chips">
+          <span class="chip" onclick="quickAsk('Rubuta baiti 4 na waƙar Hausa hip-hop')">Waƙar Hausa</span>
+          <span class="chip" onclick="quickAsk('Bani ra’ayin skit na barkwanci')">Ra’ayin Skit</span>
+          <span class="chip" onclick="quickAsk('Yaya zan inganta kallon TikTok?')">TikTok Tips</span>
+        </div>
+        <div id="chatBox" class="chat-box">
+          <div class="bubble ai">Sannu DAN KANO ONTOP! Yi mini tambaya ko ka nemi rubutun waƙa/skit a nan.</div>
+        </div>
+        <div class="row">
+          <input id="aiInput" type="text" placeholder="Rubuta tambayarka..." style="flex:1; margin-bottom:0;">
+          <button onclick="sendAi()">Tura</button>
+        </div>
       </div>
+    </section>
 
-      <div id="tab-lock" class="tab-panel">
-        <section class="card">
-          <h3 class="section-title">Saita PIN na App</h3>
-          <p class="msg" style="margin-bottom:10px; color:#cbd5e1;">Ajiye PIN na cikin LARRR (ba na kulle SIM/waya ba). Idan ba ka sa komai ba, app ɗin zai buɗe kyauta.</p>
-          <input type="password" id="setPinInput" inputmode="numeric" placeholder="Sabon PIN (misali: 1234)..." />
-          <div class="grid-2">
-            <button type="button" onclick="larrrSavePin()">Ajiye PIN</button>
-            <button type="button" class="sec" onclick="larrrClearPin()">Cire PIN</button>
-          </div>
-          <p id="pinSetMsg" class="msg"></p>
-        </section>
+    <section id="tab-share" class="tab">
+      <div class="card">
+        <h3 class="title">LARRR Share (Room Code)</h3>
+        <input id="shareFile" type="file">
+        <button onclick="makeRoomCode()" style="width:100%;">Samar Da Room Code</button>
+        <p id="shareOut" class="msg"></p>
       </div>
-    </main>
+    </section>
   </div>
 
   <nav class="bottom-nav">
-    <button type="button" class="nav-btn active" onclick="larrrTab('tab-home', this)">Gida</button>
-    <button type="button" class="nav-btn" onclick="larrrTab('tab-share', this)">Share</button>
-    <button type="button" class="nav-btn" onclick="larrrTab('tab-lock', this)">PIN</button>
+    <button class="nav-btn active" onclick="openTab('tab-home', this)"><span class="nav-ic">🏠</span>Gida</button>
+    <button class="nav-btn" onclick="openTab('tab-status', this)"><span class="nav-ic">🖼️</span>Status</button>
+    <button class="nav-btn" onclick="openTab('tab-edit', this)"><span class="nav-ic">✂️</span>Edit</button>
+    <button class="nav-btn" onclick="openTab('tab-ai', this)"><span class="nav-ic">🤖</span>AI</button>
+    <button class="nav-btn" onclick="openTab('tab-share', this)"><span class="nav-ic">🔗</span>Share</button>
   </nav>
 
   <script>
-    var KEY_PROF = "larrr_prof_free_v1";
-    var KEY_CODE = "larrr_code_free_v1";
-    var KEY_PIN  = "larrr_pin_free_v1";
-    var lastCode = "";
+    var KEY_PROF = "larrr_studio_prof_v1";
+    var KEY_STATUS = "larrr_studio_status_v1";
     var tempAvatar = "";
+    var editorImg = null;
+    var grayOn = false;
+    var flipX = 1;
 
-    function larrrTab(targetId, btn) {
-      var navs = document.querySelectorAll(".nav-btn");
-      var panels = document.querySelectorAll(".tab-panel");
-      for (var i = 0; i < navs.length; i++) navs[i].classList.remove("active");
-      for (var j = 0; j < panels.length; j++) panels[j].classList.remove("active");
+    function openTab(id, btn) {
+      document.querySelectorAll(".tab").forEach(function (t) { t.classList.remove("active"); });
+      document.querySelectorAll(".nav-btn").forEach(function (b) { b.classList.remove("active"); });
+      document.getElementById(id).classList.add("active");
       if (btn) btn.classList.add("active");
-      var el = document.getElementById(targetId);
-      if (el) el.classList.add("active");
     }
 
-    function larrrShowLock() {
-      document.getElementById("mainApp").classList.add("app-hidden");
-      document.getElementById("pinLockBox").classList.remove("app-hidden");
-      document.getElementById("pinInput").value = "";
-      document.getElementById("pinMsg").textContent = "";
-    }
-
-    function larrrSkipLock() {
-      document.getElementById("pinLockBox").classList.add("app-hidden");
-      document.getElementById("mainApp").classList.remove("app-hidden");
-    }
-
-    function larrrUnlockPin() {
-      var entered = document.getElementById("pinInput").value.trim();
-      var savedPin = "";
-      try { savedPin = localStorage.getItem(KEY_PIN) || ""; } catch (e) {}
-      if (!savedPin || entered === savedPin) {
-        larrrSkipLock();
-      } else {
-        document.getElementById("pinMsg").textContent = "PIN bai yi daidai ba — ko ka danna 'Shiga Kai Tsaye'.";
-      }
-    }
-
-    function larrrSavePin() {
-      var pin = document.getElementById("setPinInput").value.trim();
-      if (!pin) {
-        document.getElementById("pinSetMsg").textContent = "Rubuta PIN tukuna.";
-        return;
-      }
-      try { localStorage.setItem(KEY_PIN, pin); } catch (e) {}
-      document.getElementById("setPinInput").value = "";
-      document.getElementById("pinSetMsg").textContent = "An adana PIN ɗin app ɗin.";
-    }
-
-    function larrrClearPin() {
-      try { localStorage.removeItem(KEY_PIN); } catch (e) {}
-      document.getElementById("pinSetMsg").textContent = "An cire PIN; app ɗin zai buɗe kai tsaye.";
-    }
-
-    function renderProf(prof) {
-      if (!prof) return;
-      if (prof.name) {
-        document.getElementById("pNameDisplay").textContent = prof.name;
-        document.getElementById("pNameInput").value = prof.name;
-      }
-      if (prof.photo) {
-        document.getElementById("pAvatar").src = prof.photo;
-        tempAvatar = prof.photo;
-      }
-    }
-
-    function larrrSaveProfile() {
-      var n = document.getElementById("pNameInput").value.trim();
-      if (!n) {
-        document.getElementById("profileMsg").textContent = "Rubuta suna tukuna.";
-        return;
-      }
-      var data = { name: n, photo: tempAvatar };
+    function saveProfile() {
+      var name = document.getElementById("profileNameInput").value.trim() || "DAN KANO ONTOP";
+      var data = { name: name, photo: tempAvatar };
       try { localStorage.setItem(KEY_PROF, JSON.stringify(data)); } catch (e) {}
-      renderProf(data);
-      document.getElementById("profileMsg").textContent = "An adana profile ɗin kyauta.";
+      applyProfile(data);
+      document.getElementById("profileMsg").textContent = "An adana profile.";
     }
 
-    function larrrQuickPost() {
-      var txt = document.getElementById("quickPostInput").value.trim();
-      var who = document.getElementById("pNameDisplay").textContent;
-      if (!txt) {
-        document.getElementById("quickPostMsg").textContent = "Rubuta abin da za a ɗora tukuna.";
-        return;
-      }
-      document.getElementById("quickPostMsg").textContent = "An ɗora kyauta: '" + txt + "' ta " + who + ".";
-    }
-
-    function larrrGenCode() {
-      var f = document.getElementById("sendFileInput").files[0];
-      if (!f) {
-        document.getElementById("genCodeResult").textContent = "Zaɓi fayil tukuna.";
-        return;
-      }
-      lastCode = "LR-" + Math.floor(1000 + Math.random() * 9000);
-      try { localStorage.setItem(KEY_CODE, JSON.stringify({ code: lastCode, name: f.name })); } catch (e) {}
-      document.getElementById("genCodeResult").textContent = "Room Code: " + lastCode + " (" + f.name + ")";
-      document.getElementById("copyRoomCodeBtn").style.display = "block";
-    }
-
-    function copyText(text, targetEl) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () {
-          targetEl.textContent = "An kwafi: " + text;
-        }).catch(function () {
-          targetEl.textContent = "Kwafi wannan: " + text;
-        });
-      } else {
-        targetEl.textContent = "Kwafi wannan: " + text;
+    function applyProfile(data) {
+      if (!data) return;
+      document.getElementById("profileNameText").textContent = data.name || "DAN KANO ONTOP";
+      document.getElementById("profileNameInput").value = data.name || "";
+      if (data.photo) {
+        tempAvatar = data.photo;
+        document.getElementById("avatarImg").src = data.photo;
       }
     }
 
-    function larrrCopyRoom() { copyText(lastCode, document.getElementById("genCodeResult")); }
-
-    function larrrRecv() {
-      var c = document.getElementById("recvCodeInput").value.trim().toUpperCase();
-      var el = document.getElementById("recvResult");
-      if (!c) { el.textContent = "Saka Room Code tukuna."; return; }
-      try {
-        var saved = localStorage.getItem(KEY_CODE);
-        if (saved) {
-          var obj = JSON.parse(saved);
-          if (obj.code === c) { el.textContent = "An samu fayil: " + obj.name + " (" + c + ")."; return; }
-        }
-      } catch (e) {}
-      el.textContent = "Ana duba lambar " + c + ". Don karɓa a wata waya dabam, ana buƙatar cloud/server.";
-    }
-
-    function larrrBT() {
-      var btEl = document.getElementById("btMsg");
-      if (navigator.bluetooth && navigator.bluetooth.requestDevice) {
-        navigator.bluetooth.requestDevice({ acceptAllDevices: true })
-          .then(function (dev) { btEl.textContent = "An haɗa da na'ura: " + (dev.name || "Bluetooth Device"); })
-          .catch(function () { btEl.textContent = "An rufe zaɓin Bluetooth ko na'urar ba ta goyi bayan Web Bluetooth ba."; });
-      } else {
-        btEl.textContent = "Wannan browser ba ta goyon bayan Web Bluetooth kai tsaye; yi amfani da Room Code.";
-      }
-    }
-
-    function larrrSearch() {
-      var q = document.getElementById("searchInput").value.trim();
-      var out = document.getElementById("searchResults");
-      if (!q) { out.textContent = "Rubuta abin da kake nema tukuna."; return; }
-      var enc = encodeURIComponent(q);
-      out.innerHTML = 'Bincika "' + q + '" a: <a href="https://www.google.com/search?q=' + enc + '" target="_blank" rel="noopener" style="color:#60a5fa;">Google</a> | <a href="https://www.youtube.com/results?search_query=' + enc + '" target="_blank" rel="noopener" style="color:#60a5fa;">YouTube</a>';
-    }
-
-    document.getElementById("pPhotoInput").addEventListener("change", function (e) {
-      var file = e.target.files && e.target.files[0];
-      if (!file) return;
-      var reader = new FileReader();
-      reader.onload = function () { tempAvatar = reader.result; document.getElementById("pAvatar").src = tempAvatar; };
-      reader.readAsDataURL(file);
+    document.getElementById("profilePhotoInput").addEventListener("change", function (e) {
+      var f = e.target.files && e.target.files[0];
+      if (!f) return;
+      var r = new FileReader();
+      r.onload = function () { tempAvatar = r.result; document.getElementById("avatarImg").src = tempAvatar; };
+      r.readAsDataURL(f);
     });
 
-    function updateNet() {
-      var el = document.getElementById("netStatus");
-      if (navigator.onLine) { el.textContent = "Online"; el.style.color = "#9ee493"; }
-      else { el.textContent = "Offline"; el.style.color = "#fca5a5"; }
+    function addStatus() {
+      var txt = document.getElementById("statusText").value.trim();
+      var f = document.getElementById("statusPhoto").files && document.getElementById("statusPhoto").files[0];
+      var author = document.getElementById("profileNameText").textContent;
+      if (!txt && !f) {
+        document.getElementById("statusMsg").textContent = "Rubuta status ko zaɓi hoto tukuna.";
+        return;
+      }
+      function finish(imgData) {
+        var list = getStatuses();
+        list.unshift({
+          id: Date.now(),
+          author: author,
+          text: txt,
+          photo: imgData || "",
+          time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+        });
+        try { localStorage.setItem(KEY_STATUS, JSON.stringify(list.slice(0, 20))); } catch (e) {}
+        document.getElementById("statusText").value = "";
+        document.getElementById("statusPhoto").value = "";
+        document.getElementById("statusMsg").textContent = "An wallafa status.";
+        renderStatuses();
+      }
+      if (f) {
+        var r = new FileReader();
+        r.onload = function () { finish(r.result); };
+        r.readAsDataURL(f);
+      } else {
+        finish("");
+      }
     }
-    window.addEventListener("online", updateNet);
-    window.addEventListener("offline", updateNet);
-    updateNet();
+
+    function getStatuses() {
+      try { return JSON.parse(localStorage.getItem(KEY_STATUS) || "[]"); } catch (e) { return []; }
+    }
+
+    function deleteStatus(id) {
+      var list = getStatuses().filter(function (x) { return x.id !== id; });
+      try { localStorage.setItem(KEY_STATUS, JSON.stringify(list)); } catch (e) {}
+      renderStatuses();
+    }
+
+    function renderStatuses() {
+      var feed = document.getElementById("statusFeed");
+      var list = getStatuses();
+      if (!list.length) {
+        feed.innerHTML = '<div class="card"><div class="sub" style="margin:0;">Babu status tukuna. Ɗora na farko a sama.</div></div>';
+        return;
+      }
+      feed.innerHTML = list.map(function (item) {
+        return '<div class="status-item">' +
+          '<div class="status-meta"><span><strong>' + esc(item.author) + '</strong> • ' + esc(item.time) + '</span>' +
+          '<button class="alt" style="padding:4px 9px; font-size:11px;" onclick="deleteStatus(' + item.id + ')">Goge</button></div>' +
+          (item.text ? '<div style="margin-top:8px; font-size:14px;">' + esc(item.text) + '</div>' : '') +
+          (item.photo ? '<img class="status-img" src="' + item.photo + '" alt="Status">' : '') +
+        '</div>';
+      }).join("");
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+
+    document.getElementById("editPhotoInput").addEventListener("change", function (e) {
+      var f = e.target.files && e.target.files[0];
+      if (!f) return;
+      var r = new FileReader();
+      r.onload = function () {
+        var img = new Image();
+        img.onload = function () { editorImg = img; flipX = 1; renderCanvas(); };
+        img.src = r.result;
+      };
+      r.readAsDataURL(f);
+    });
+
+    function toggleGray() { grayOn = !grayOn; renderCanvas(); }
+    function flipPhoto() { flipX = flipX === 1 ? -1 : 1; renderCanvas(); }
+
+    function renderCanvas() {
+      var c = document.getElementById("editCanvas");
+      var ctx = c.getContext("2d");
+      var b = document.getElementById("brightRange").value;
+      var ct = document.getElementById("contrastRange").value;
+      document.getElementById("bVal").textContent = b + "%";
+      document.getElementById("cVal").textContent = ct + "%";
+
+      ctx.clearRect(0, 0, c.width, c.height);
+      ctx.fillStyle = "#0b101d";
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      if (editorImg) {
+        ctx.save();
+        ctx.filter = "brightness(" + b + "%) contrast(" + ct + "%)" + (grayOn ? " grayscale(100%)" : "");
+        if (flipX === -1) {
+          ctx.translate(c.width, 0);
+          ctx.scale(-1, 1);
+        }
+        ctx.drawImage(editorImg, 0, 0, c.width, c.height);
+        ctx.restore();
+      }
+
+      var txt = document.getElementById("overlayText").value.trim();
+      if (txt) {
+        ctx.font = "bold 28px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillStyle = "rgba(0,0,0,0.65)";
+        ctx.fillText(txt, c.width / 2 + 2, c.height - 28);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillText(txt, c.width / 2, c.height - 30);
+      }
+    }
+
+    function downloadPhoto() {
+      var c = document.getElementById("editCanvas");
+      var a = document.createElement("a");
+      a.download = "larrr-edited.png";
+      a.href = c.toDataURL("image/png");
+      a.click();
+      document.getElementById("editMsg").textContent = "An sauke hoton.";
+    }
+
+    function runSearch() {
+      var q = document.getElementById("searchInput").value.trim();
+      var box = document.getElementById("searchOutput");
+      if (!q) return;
+      var enc = encodeURIComponent(q);
+      var answer = localAnswer(q);
+      box.style.display = "block";
+      box.innerHTML =
+        '<div style="font-weight:800; margin-bottom:6px;">Amsa:</div>' +
+        '<div style="font-size:14px; line-height:1.45; margin-bottom:8px;">' + esc(answer) + '</div>' +
+        '<div style="font-size:12px;">Duba ƙarin bayani: ' +
+        '<a href="https://www.google.com/search?q=' + enc + '" target="_blank" rel="noopener" style="color:#67e8f9;">Google</a> • ' +
+        '<a href="https://www.youtube.com/results?search_query=' + enc + '" target="_blank" rel="noopener" style="color:#67e8f9;">YouTube</a></div>';
+    }
+
+    function localAnswer(q) {
+      var s = q.toLowerCase();
+      if (s.indexOf("github") !== -1) return "GitHub shi ne wurin ajiye code da buga shafin LARRR kyauta.";
+      if (s.indexOf("tiktok") !== -1) return "Fara bidiyo da abin da ke jan hankali a daƙiƙa 2 na farko, sannan ka yi amfani da sauti mai tasiri.";
+      if (s.indexOf("waƙa") !== -1 || s.indexOf("song") !== -1) return "Haɗa kalangu/ganga da kafiya mai ɗorewa a ƙarshen kowane baiti.";
+      return "Wannan shafin ba shi da haɗin cloud AI kai tsaye; amma ga amsar farko a ciki kuma ka iya duba Google ko YouTube a ƙasa.";
+    }
+
+    function quickAsk(t) {
+      document.getElementById("aiInput").value = t;
+      sendAi();
+    }
+
+    function sendAi() {
+      var inp = document.getElementById("aiInput");
+      var q = inp.value.trim();
+      if (!q) return;
+      var box = document.getElementById("chatBox");
+      box.innerHTML += '<div class="bubble user">' + esc(q) + '</div>';
+      var reply = localAnswer(q);
+      if (q.toLowerCase().indexOf("baiti") !== -1 || q.toLowerCase().indexOf("waƙa") !== -1) {
+        reply = "Ga misalin kafiya:\n1. Mu tashi mu gina gobe da gaskiya\n2. A Kano da Arewa muna da fasaha\n3. Babu tsoro idan muka riƙe niyya\n4. LARRR na gaba har zuwa duniya.";
+      } else if (q.toLowerCase().indexOf("skit") !== -1) {
+        reply = "Ra’ayin skit: Mutum biyu — ɗaya na cewa ba ya buƙatar intanet, sai wayarsa ta makale a tsakiyar magana.";
+      }
+      box.innerHTML += '<div class="bubble ai">' + esc(reply) + '</div>';
+      box.scrollTop = box.scrollHeight;
+      inp.value = "";
+    }
+
+    function makeRoomCode() {
+      var f = document.getElementById("shareFile").files && document.getElementById("shareFile").files[0];
+      if (!f) {
+        document.getElementById("shareOut").textContent = "Zaɓi fayil tukuna.";
+        return;
+      }
+      var code = "LR-" + Math.floor(1000 + Math.random() * 9000);
+      document.getElementById("shareOut").textContent = "Room Code: " + code + " (" + f.name + ")";
+    }
+
+    function syncNet() {
+      var el = document.getElementById("netPill");
+      el.textContent = navigator.onLine ? "Kyauta • Online" : "Kyauta • Offline";
+    }
+    window.addEventListener("online", syncNet);
+    window.addEventListener("offline", syncNet);
+    syncNet();
 
     try {
-      var existingProf = localStorage.getItem(KEY_PROF);
-      if (existingProf) renderProf(JSON.parse(existingProf));
+      var p = JSON.parse(localStorage.getItem(KEY_PROF) || "null");
+      if (p) applyProfile(p);
     } catch (e) {}
+    renderStatuses();
+    renderCanvas();
   </script>
 </body>
 </html>
