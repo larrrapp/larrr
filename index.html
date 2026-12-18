@@ -16,16 +16,15 @@
     .card { background: #141b2b; border: 1px solid #232e44; border-radius: 16px; padding: 16px; margin-bottom: 14px; }
     .section-title { margin: 0 0 10px 0; font-size: 16px; font-weight: 700; color: #fff; }
     .sub-title { margin: 12px 0 6px 0; font-size: 14px; font-weight: 700; color: #c7d2fe; }
-    input, select, button { font-size: 14px; border-radius: 10px; }
-    input, select { width: 100%; padding: 11px 12px; background: #0d1320; color: #f3f6fb; border: 1px solid #2b3852; margin-bottom: 10px; }
+    input, button { font-size: 14px; border-radius: 10px; }
+    input { width: 100%; padding: 11px 12px; background: #0d1320; color: #f3f6fb; border: 1px solid #2b3852; margin-bottom: 10px; }
     button { padding: 11px 14px; background: #0b6efd; color: #fff; border: none; font-weight: 700; cursor: pointer; }
     button.sec { background: #1e293b; border: 1px solid #334155; color: #e2e8f0; }
     button.success { background: #0d9488; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     .profile-row { display: flex; align-items: center; gap: 12px; }
     .avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; background: #1e293b; border: 2px solid #0b6efd; flex-shrink: 0; }
-    .opay-box { background: #0d1320; border: 1px solid #26344d; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
-    .opay-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0; flex-wrap: wrap; }
+    .box { background: #0d1320; border: 1px solid #26344d; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
     .social-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
     .social-btn { display: block; text-align: center; padding: 10px; border-radius: 10px; background: #1a2438; border: 1px solid #2b3a55; color: #fff; text-decoration: none; font-weight: 700; font-size: 13px; }
     .msg { margin: 8px 0 0 0; font-size: 13px; color: #7dd3fc; line-height: 1.45; }
@@ -41,52 +40,56 @@
   <header class="topbar">
     <div class="brand">
       <div class="brand-badge">L</div>
-      <span>LARRR</span>
+      <span>LARRR • Kyauta</span>
     </div>
     <span id="netStatus" class="net-pill">Online</span>
   </header>
 
   <div class="container">
-    <section id="loginBox" class="card">
-      <h2 class="section-title">Shiga Manhajar LARRR</h2>
-      <p class="msg" style="margin-bottom:12px; color:#cbd5e1;">Saka Username da Password domin shiga ciki.</p>
-      <input type="text" id="loginUser" placeholder="Username...">
-      <input type="password" id="loginPass" placeholder="Password...">
-      <button type="button" id="loginBtn" onclick="larrrLogin()" style="width:100%;">Shiga App</button>
-      <p id="loginMsg" class="msg"></p>
+    <!-- KULLEN APP NA ZAƁI (PIN) -->
+    <section id="pinLockBox" class="card app-hidden">
+      <h2 class="section-title">Saka PIN na App ɗin LARRR</h2>
+      <p class="msg" style="margin-bottom:10px; color:#cbd5e1;">(Babu haɗi da PIN ɗin SIM/waya kai tsaye; PIN na cikin app ne kawai.)</p>
+      <input type="password" id="pinInput" inputmode="numeric" placeholder="Saka PIN ɗinka..." />
+      <div class="grid-2">
+        <button type="button" onclick="larrrUnlockPin()">Buɗe Da PIN</button>
+        <button type="button" class="sec" onclick="larrrSkipLock()">Shiga Kai Tsaye (Kyauta)</button>
+      </div>
+      <p id="pinMsg" class="msg"></p>
     </section>
 
-    <main id="mainApp" class="app-hidden">
+    <!-- BABBAN APP (YANA BUƊEWA KAI TSAye) -->
+    <main id="mainApp">
       <section class="card">
         <div class="profile-row">
-          <img id="pAvatar" class="avatar" src="" alt="Profile">
+          <img id="pAvatar" class="avatar" src="" alt="Profile" />
           <div style="flex:1;">
-            <div id="pNameDisplay" style="font-size:17px; font-weight:800;">Baƙo</div>
-            <div style="font-size:12px; color:#94a3b8; margin-top:2px;">LARRR Account</div>
+            <div id="pNameDisplay" style="font-size:17px; font-weight:800;">DAN KANO ONTOP</div>
+            <div style="font-size:12px; color:#94a3b8; margin-top:2px;">Kyauta 100% • Babu biyan kuɗi</div>
           </div>
-          <button type="button" class="sec" id="logoutBtn" onclick="larrrLogout()">Fita</button>
+          <button type="button" class="sec" onclick="larrrShowLock()">Kulle App</button>
         </div>
       </section>
 
       <div id="tab-home" class="tab-panel active">
         <section class="card">
-          <h3 class="section-title">Profile &amp; Ɗora Abu</h3>
-          <input type="text" id="pNameInput" placeholder="Rubuta sunanka...">
+          <h3 class="section-title">Profile &amp; Ɗora Abu (Kyauta)</h3>
+          <input type="text" id="pNameInput" placeholder="Rubuta sunanka..." />
           <label class="sub-title" style="display:block;">Zaɓi hoton profile:</label>
-          <input type="file" id="pPhotoInput" accept="image/*">
-          <button type="button" id="saveProfileBtn" onclick="larrrSaveProfile()">Ajiye Profile</button>
+          <input type="file" id="pPhotoInput" accept="image/*" />
+          <button type="button" onclick="larrrSaveProfile()">Ajiye Profile</button>
           <p id="profileMsg" class="msg"></p>
 
-          <h4 class="sub-title">Ɗora Post / Abu (Ba tare da canza hoton profile ba)</h4>
-          <input type="text" id="quickPostInput" placeholder="Rubuta post ko abin da kake son ɗorawa...">
-          <button type="button" class="success" id="quickPostBtn" onclick="larrrQuickPost()">Ɗora Yanzu</button>
+          <h4 class="sub-title">Ɗora Waƙa / Post / Talla (Kyauta)</h4>
+          <input type="text" id="quickPostInput" placeholder="Rubuta sunan waƙa, post, ko talla..." />
+          <button type="button" class="success" onclick="larrrQuickPost()">Ɗora Kyauta Yanzu</button>
           <p id="quickPostMsg" class="msg"></p>
         </section>
 
         <section class="card">
           <h3 class="section-title">Bincike (Search)</h3>
-          <input type="text" id="searchInput" placeholder="Rubuta abin da kake nema a Google / YouTube...">
-          <button type="button" id="searchBtn" onclick="larrrSearch()">Bincika</button>
+          <input type="text" id="searchInput" placeholder="Rubuta abin da kake nema a Google / YouTube..." />
+          <button type="button" onclick="larrrSearch()">Bincika</button>
           <div id="searchResults" class="msg"></div>
         </section>
 
@@ -105,100 +108,54 @@
 
       <div id="tab-share" class="tab-panel">
         <section class="card">
-          <h3 class="section-title">LARRR Share — Turawa &amp; Karɓa</h3>
+          <h3 class="section-title">LARRR Share — Turawa &amp; Karɓa (Kyauta)</h3>
           <div class="grid-2">
-            <div class="opay-box">
+            <div class="box">
               <h4 class="sub-title" style="margin-top:0;">Send (Samar da Code)</h4>
-              <input type="file" id="sendFileInput">
-              <button type="button" id="genCodeBtn" onclick="larrrGenCode()" style="width:100%;">Samar Da Room Code</button>
+              <input type="file" id="sendFileInput" />
+              <button type="button" onclick="larrrGenCode()" style="width:100%;">Samar Da Room Code</button>
               <p id="genCodeResult" class="msg"></p>
               <button type="button" class="sec" id="copyRoomCodeBtn" onclick="larrrCopyRoom()" style="display:none; width:100%; margin-top:8px;">Kwafi Room Code</button>
             </div>
-            <div class="opay-box">
+            <div class="box">
               <h4 class="sub-title" style="margin-top:0;">Receive (Saka Code)</h4>
-              <input type="text" id="recvCodeInput" placeholder="Misali: LR-4821">
-              <button type="button" class="success" id="recvBtn" onclick="larrrRecv()" style="width:100%;">Karɓi Fayil</button>
+              <input type="text" id="recvCodeInput" placeholder="Misali: LR-4821" />
+              <button type="button" class="success" onclick="larrrRecv()" style="width:100%;">Karɓi Fayil</button>
               <p id="recvResult" class="msg"></p>
             </div>
           </div>
-          <button type="button" class="sec" id="btBtn" onclick="larrrBT()" style="width:100%;">Turi Ta Bluetooth</button>
+          <button type="button" class="sec" onclick="larrrBT()" style="width:100%;">Turi Ta Bluetooth</button>
           <p id="btMsg" class="msg"></p>
         </section>
       </div>
 
-      <div id="tab-pay" class="tab-panel">
+      <div id="tab-lock" class="tab-panel">
         <section class="card">
-          <h3 class="section-title">Biya Domin Ɗora Waƙa (₦500) ko Talla (₦100)</h3>
-          <div class="opay-box">
-            <div class="opay-line">
-              <span><strong>Banki:</strong> OPay</span>
-              <span><strong>Suna:</strong> IBRAHIM MUHAMMAD AUWAL</span>
-            </div>
-            <div class="opay-line">
-              <span><strong>Account Number:</strong> <span id="opayNum">9075090909</span></span>
-              <button type="button" class="sec" id="copyOpayBtn" onclick="larrrCopyOpay()">Kwafi Lamba</button>
-            </div>
+          <h3 class="section-title">Saita PIN na App</h3>
+          <p class="msg" style="margin-bottom:10px; color:#cbd5e1;">Ajiye PIN na cikin LARRR (ba na kulle SIM/waya ba). Idan ba ka sa komai ba, app ɗin zai buɗe kyauta.</p>
+          <input type="password" id="setPinInput" inputmode="numeric" placeholder="Sabon PIN (misali: 1234)..." />
+          <div class="grid-2">
+            <button type="button" onclick="larrrSavePin()">Ajiye PIN</button>
+            <button type="button" class="sec" onclick="larrrClearPin()">Cire PIN</button>
           </div>
-          <select id="payPlan">
-            <option value="500">Ɗora Waƙa — ₦500</option>
-            <option value="100">Tallar Kaya — ₦100</option>
-          </select>
-          <input type="text" id="payRef" placeholder="Saka sunan mai tura kuɗi ko lambar shaida...">
-          <button type="button" id="payConfirmBtn" onclick="larrrPayConfirm()" style="width:100%;">Na Tura Kuɗin</button>
-          <p id="payMsg" class="msg"></p>
+          <p id="pinSetMsg" class="msg"></p>
         </section>
       </div>
     </main>
   </div>
 
-  <nav id="bottomNav" class="bottom-nav app-hidden">
-    <button type="button" class="nav-btn active" data-tab="tab-home" onclick="larrrTab('tab-home', this)">Gida</button>
-    <button type="button" class="nav-btn" data-tab="tab-share" onclick="larrrTab('tab-share', this)">Share</button>
-    <button type="button" class="nav-btn" data-tab="tab-pay" onclick="larrrTab('tab-pay', this)">Biya</button>
+  <nav class="bottom-nav">
+    <button type="button" class="nav-btn active" onclick="larrrTab('tab-home', this)">Gida</button>
+    <button type="button" class="nav-btn" onclick="larrrTab('tab-share', this)">Share</button>
+    <button type="button" class="nav-btn" onclick="larrrTab('tab-lock', this)">PIN</button>
   </nav>
 
   <script>
-    var KEY_AUTH = "larrr_auth_v4";
-    var KEY_PROF = "larrr_prof_v4";
-    var KEY_CODE = "larrr_code_v4";
+    var KEY_PROF = "larrr_prof_free_v1";
+    var KEY_CODE = "larrr_code_free_v1";
+    var KEY_PIN  = "larrr_pin_free_v1";
     var lastCode = "";
     var tempAvatar = "";
-
-    function openApp() {
-      document.getElementById("loginBox").classList.add("app-hidden");
-      document.getElementById("mainApp").classList.remove("app-hidden");
-      document.getElementById("bottomNav").classList.remove("app-hidden");
-    }
-
-    function larrrLogin() {
-      var u = document.getElementById("loginUser").value.trim();
-      var p = document.getElementById("loginPass").value.trim();
-      var msg = document.getElementById("loginMsg");
-      if (!u || !p) {
-        msg.textContent = "Don Allah rubuta Username da Password.";
-        return;
-      }
-      try { localStorage.setItem(KEY_AUTH, "1"); } catch (e) {}
-      var prof = { name: u, photo: tempAvatar };
-      try {
-        var saved = localStorage.getItem(KEY_PROF);
-        if (saved) {
-          var parsed = JSON.parse(saved);
-          if (parsed && parsed.name) prof.name = parsed.name;
-          if (parsed && parsed.photo) prof.photo = parsed.photo;
-        }
-        localStorage.setItem(KEY_PROF, JSON.stringify(prof));
-      } catch (e) {}
-      renderProf(prof);
-      openApp();
-    }
-
-    function larrrLogout() {
-      try { localStorage.removeItem(KEY_AUTH); } catch (e) {}
-      document.getElementById("mainApp").classList.add("app-hidden");
-      document.getElementById("bottomNav").classList.add("app-hidden");
-      document.getElementById("loginBox").classList.remove("app-hidden");
-    }
 
     function larrrTab(targetId, btn) {
       var navs = document.querySelectorAll(".nav-btn");
@@ -208,6 +165,45 @@
       if (btn) btn.classList.add("active");
       var el = document.getElementById(targetId);
       if (el) el.classList.add("active");
+    }
+
+    function larrrShowLock() {
+      document.getElementById("mainApp").classList.add("app-hidden");
+      document.getElementById("pinLockBox").classList.remove("app-hidden");
+      document.getElementById("pinInput").value = "";
+      document.getElementById("pinMsg").textContent = "";
+    }
+
+    function larrrSkipLock() {
+      document.getElementById("pinLockBox").classList.add("app-hidden");
+      document.getElementById("mainApp").classList.remove("app-hidden");
+    }
+
+    function larrrUnlockPin() {
+      var entered = document.getElementById("pinInput").value.trim();
+      var savedPin = "";
+      try { savedPin = localStorage.getItem(KEY_PIN) || ""; } catch (e) {}
+      if (!savedPin || entered === savedPin) {
+        larrrSkipLock();
+      } else {
+        document.getElementById("pinMsg").textContent = "PIN bai yi daidai ba — ko ka danna 'Shiga Kai Tsaye'.";
+      }
+    }
+
+    function larrrSavePin() {
+      var pin = document.getElementById("setPinInput").value.trim();
+      if (!pin) {
+        document.getElementById("pinSetMsg").textContent = "Rubuta PIN tukuna.";
+        return;
+      }
+      try { localStorage.setItem(KEY_PIN, pin); } catch (e) {}
+      document.getElementById("setPinInput").value = "";
+      document.getElementById("pinSetMsg").textContent = "An adana PIN ɗin app ɗin.";
+    }
+
+    function larrrClearPin() {
+      try { localStorage.removeItem(KEY_PIN); } catch (e) {}
+      document.getElementById("pinSetMsg").textContent = "An cire PIN; app ɗin zai buɗe kai tsaye.";
     }
 
     function renderProf(prof) {
@@ -231,7 +227,7 @@
       var data = { name: n, photo: tempAvatar };
       try { localStorage.setItem(KEY_PROF, JSON.stringify(data)); } catch (e) {}
       renderProf(data);
-      document.getElementById("profileMsg").textContent = "An adana profile ɗin.";
+      document.getElementById("profileMsg").textContent = "An adana profile ɗin kyauta.";
     }
 
     function larrrQuickPost() {
@@ -241,7 +237,7 @@
         document.getElementById("quickPostMsg").textContent = "Rubuta abin da za a ɗora tukuna.";
         return;
       }
-      document.getElementById("quickPostMsg").textContent = "An ɗora: '" + txt + "' ta account ɗin " + who + ".";
+      document.getElementById("quickPostMsg").textContent = "An ɗora kyauta: '" + txt + "' ta " + who + ".";
     }
 
     function larrrGenCode() {
@@ -269,7 +265,6 @@
     }
 
     function larrrCopyRoom() { copyText(lastCode, document.getElementById("genCodeResult")); }
-    function larrrCopyOpay() { copyText("9075090909", document.getElementById("payMsg")); }
 
     function larrrRecv() {
       var c = document.getElementById("recvCodeInput").value.trim().toUpperCase();
@@ -294,13 +289,6 @@
       } else {
         btEl.textContent = "Wannan browser ba ta goyon bayan Web Bluetooth kai tsaye; yi amfani da Room Code.";
       }
-    }
-
-    function larrrPayConfirm() {
-      var plan = document.getElementById("payPlan").value;
-      var ref = document.getElementById("payRef").value.trim();
-      if (!ref) { document.getElementById("payMsg").textContent = "Saka sunan mai tura kuɗi ko lambar shaida tukuna."; return; }
-      document.getElementById("payMsg").textContent = "An karɓi bayanin biyan ₦" + plan + " (" + ref + ") zuwa OPay 9075090909.";
     }
 
     function larrrSearch() {
@@ -329,7 +317,6 @@
     updateNet();
 
     try {
-      if (localStorage.getItem(KEY_AUTH) === "1") openApp();
       var existingProf = localStorage.getItem(KEY_PROF);
       if (existingProf) renderProf(JSON.parse(existingProf));
     } catch (e) {}
