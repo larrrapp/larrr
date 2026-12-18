@@ -1,171 +1,215 @@
-meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LARRR App</title>
+<!DOCTYPE html>
+<html lang="ha">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b6efd">
+  <title>LARRR — App</title>
   <style>
-    * { box-sizing: border-box; font-family: Arial, sans-serif; }
-    body { margin: 0; padding: 12px; background: #111; color: #f5f5f5; }
-    .box { max-width: 720px; margin: 0 auto 16px auto; background: #1c1c1c; border: 1px solid #333; border-radius: 10px; padding: 14px; }
-    h2, h3, h4 { margin-top: 0; }
-    input, select, button { padding: 10px; border-radius: 6px; border: 1px solid #555; font-size: 14px; }
-    input, select { background: #111; color: #fff; width: 100%; margin-bottom: 10px; }
-    button { background: #0b6efd; color: #fff; border: none; cursor: pointer; font-weight: bold; }
-    button.sec { background: #333; }
-    .row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .row > * { flex: 1 1 140px; }
-    .msg { margin-top: 8px; color: #9ee493; font-size: 14px; }
-    .avatar { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; background: #2b2b2b; border: 1px solid #666; }
-    .flex-hdr { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
-    .social-links a { display: inline-block; padding: 8px 12px; background: #262626; color: #fff; text-decoration: none; border-radius: 6px; border: 1px solid #444; }
-    #mainApp { display: none; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    body { margin: 0; padding: 0 0 84px 0; background: #0b0f17; color: #f3f6fb; min-height: 100vh; }
+    .topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: #121826; border-bottom: 1px solid #222c40; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
+    .brand-badge { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, #0b6efd, #00c2a8); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 900; }
+    .net-pill { font-size: 12px; padding: 5px 10px; border-radius: 999px; background: #1b2538; border: 1px solid #2d3b55; color: #9ee493; font-weight: 600; }
+    .container { max-width: 760px; margin: 0 auto; padding: 14px; }
+    .card { background: #141b2b; border: 1px solid #232e44; border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+    .section-title { margin: 0 0 10px 0; font-size: 16px; font-weight: 700; color: #fff; }
+    .sub-title { margin: 12px 0 6px 0; font-size: 14px; font-weight: 700; color: #c7d2fe; }
+    input, select, button { font-size: 14px; border-radius: 10px; }
+    input, select { width: 100%; padding: 11px 12px; background: #0d1320; color: #f3f6fb; border: 1px solid #2b3852; margin-bottom: 10px; }
+    button { padding: 11px 14px; background: #0b6efd; color: #fff; border: none; font-weight: 700; cursor: pointer; }
+    button.sec { background: #1e293b; border: 1px solid #334155; color: #e2e8f0; }
+    button.success { background: #0d9488; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .profile-row { display: flex; align-items: center; gap: 12px; }
+    .avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; background: #1e293b; border: 2px solid #0b6efd; flex-shrink: 0; }
+    .opay-box { background: #0d1320; border: 1px solid #26344d; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+    .opay-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0; flex-wrap: wrap; }
+    .social-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+    .social-btn { display: block; text-align: center; padding: 10px; border-radius: 10px; background: #1a2438; border: 1px solid #2b3a55; color: #fff; text-decoration: none; font-weight: 700; font-size: 13px; }
+    .msg { margin: 8px 0 0 0; font-size: 13px; color: #7dd3fc; line-height: 1.45; }
+    .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; display: flex; justify-content: space-around; background: #121826; border-top: 1px solid #222c40; padding: 8px 6px; }
+    .nav-btn { background: transparent; color: #94a3b8; padding: 6px 8px; font-size: 12px; border-radius: 10px; flex: 1; }
+    .nav-btn.active { background: #1b2840; color: #fff; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .app-hidden { display: none; }
   </style>
 </head>
 <body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">L</div>
+      <span>LARRR</span>
+    </div>
+    <span id="netStatus" class="net-pill">Online</span>
+  </header>
 
-  <!-- 1. LOGIN -->
-  <div id="loginBox" class="box">
-    <h2>Shiga Manhajar LARRR (Login)</h2>
-    <input type="text" id="loginUser" placeholder="Rubuta Username..." />
-    <input type="password" id="loginPass" placeholder="Rubuta Password..." />
-    <button type="button" id="loginBtn">Shiga Ciki</button>
-    <p id="loginMsg" class="msg"></p>
+  <div class="container">
+    <section id="loginBox" class="card">
+      <h2 class="section-title">Shiga Manhajar LARRR</h2>
+      <p class="msg" style="margin-bottom:12px; color:#cbd5e1;">Saka Username da Password domin shiga ciki.</p>
+      <input type="text" id="loginUser" placeholder="Username...">
+      <input type="password" id="loginPass" placeholder="Password...">
+      <button type="button" id="loginBtn" onclick="larrrLogin()" style="width:100%;">Shiga App</button>
+      <p id="loginMsg" class="msg"></p>
+    </section>
+
+    <main id="mainApp" class="app-hidden">
+      <section class="card">
+        <div class="profile-row">
+          <img id="pAvatar" class="avatar" src="" alt="Profile">
+          <div style="flex:1;">
+            <div id="pNameDisplay" style="font-size:17px; font-weight:800;">Baƙo</div>
+            <div style="font-size:12px; color:#94a3b8; margin-top:2px;">LARRR Account</div>
+          </div>
+          <button type="button" class="sec" id="logoutBtn" onclick="larrrLogout()">Fita</button>
+        </div>
+      </section>
+
+      <div id="tab-home" class="tab-panel active">
+        <section class="card">
+          <h3 class="section-title">Profile &amp; Ɗora Abu</h3>
+          <input type="text" id="pNameInput" placeholder="Rubuta sunanka...">
+          <label class="sub-title" style="display:block;">Zaɓi hoton profile:</label>
+          <input type="file" id="pPhotoInput" accept="image/*">
+          <button type="button" id="saveProfileBtn" onclick="larrrSaveProfile()">Ajiye Profile</button>
+          <p id="profileMsg" class="msg"></p>
+
+          <h4 class="sub-title">Ɗora Post / Abu (Ba tare da canza hoton profile ba)</h4>
+          <input type="text" id="quickPostInput" placeholder="Rubuta post ko abin da kake son ɗorawa...">
+          <button type="button" class="success" id="quickPostBtn" onclick="larrrQuickPost()">Ɗora Yanzu</button>
+          <p id="quickPostMsg" class="msg"></p>
+        </section>
+
+        <section class="card">
+          <h3 class="section-title">Bincike (Search)</h3>
+          <input type="text" id="searchInput" placeholder="Rubuta abin da kake nema a Google / YouTube...">
+          <button type="button" id="searchBtn" onclick="larrrSearch()">Bincika</button>
+          <div id="searchResults" class="msg"></div>
+        </section>
+
+        <section class="card">
+          <h3 class="section-title">Dandalin Sada Zumunta</h3>
+          <div class="social-grid">
+            <a class="social-btn" href="https://www.tiktok.com" target="_blank" rel="noopener">TikTok</a>
+            <a class="social-btn" href="https://www.whatsapp.com" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="social-btn" href="https://www.youtube.com" target="_blank" rel="noopener">YouTube</a>
+            <a class="social-btn" href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a>
+            <a class="social-btn" href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a>
+            <a class="social-btn" href="https://audiomack.com" target="_blank" rel="noopener">Audiomack</a>
+          </div>
+        </section>
+      </div>
+
+      <div id="tab-share" class="tab-panel">
+        <section class="card">
+          <h3 class="section-title">LARRR Share — Turawa &amp; Karɓa</h3>
+          <div class="grid-2">
+            <div class="opay-box">
+              <h4 class="sub-title" style="margin-top:0;">Send (Samar da Code)</h4>
+              <input type="file" id="sendFileInput">
+              <button type="button" id="genCodeBtn" onclick="larrrGenCode()" style="width:100%;">Samar Da Room Code</button>
+              <p id="genCodeResult" class="msg"></p>
+              <button type="button" class="sec" id="copyRoomCodeBtn" onclick="larrrCopyRoom()" style="display:none; width:100%; margin-top:8px;">Kwafi Room Code</button>
+            </div>
+            <div class="opay-box">
+              <h4 class="sub-title" style="margin-top:0;">Receive (Saka Code)</h4>
+              <input type="text" id="recvCodeInput" placeholder="Misali: LR-4821">
+              <button type="button" class="success" id="recvBtn" onclick="larrrRecv()" style="width:100%;">Karɓi Fayil</button>
+              <p id="recvResult" class="msg"></p>
+            </div>
+          </div>
+          <button type="button" class="sec" id="btBtn" onclick="larrrBT()" style="width:100%;">Turi Ta Bluetooth</button>
+          <p id="btMsg" class="msg"></p>
+        </section>
+      </div>
+
+      <div id="tab-pay" class="tab-panel">
+        <section class="card">
+          <h3 class="section-title">Biya Domin Ɗora Waƙa (₦500) ko Talla (₦100)</h3>
+          <div class="opay-box">
+            <div class="opay-line">
+              <span><strong>Banki:</strong> OPay</span>
+              <span><strong>Suna:</strong> IBRAHIM MUHAMMAD AUWAL</span>
+            </div>
+            <div class="opay-line">
+              <span><strong>Account Number:</strong> <span id="opayNum">9075090909</span></span>
+              <button type="button" class="sec" id="copyOpayBtn" onclick="larrrCopyOpay()">Kwafi Lamba</button>
+            </div>
+          </div>
+          <select id="payPlan">
+            <option value="500">Ɗora Waƙa — ₦500</option>
+            <option value="100">Tallar Kaya — ₦100</option>
+          </select>
+          <input type="text" id="payRef" placeholder="Saka sunan mai tura kuɗi ko lambar shaida...">
+          <button type="button" id="payConfirmBtn" onclick="larrrPayConfirm()" style="width:100%;">Na Tura Kuɗin</button>
+          <p id="payMsg" class="msg"></p>
+        </section>
+      </div>
+    </main>
   </div>
 
-  <!-- 2. BABBAN SHAFIN APP -->
-  <div id="mainApp">
-    <div class="box">
-      <div class="flex-hdr">
-        <img id="pAvatar" class="avatar" src="" alt="Profile" />
-        <div>
-          <h3 id="pNameDisplay" style="margin-bottom:4px;">Baƙo</h3>
-          <small id="netStatus">Ana duba haɗin intanet...</small>
-        </div>
-      </div>
-      <button type="button" class="sec" id="logoutBtn">Fita (Logout)</button>
-    </div>
-
-    <!-- PROFILE & DOROWA BA TARE DA CANZA HOTO BA -->
-    <div class="box">
-      <h3>Profile ɗina & Ɗora Abu</h3>
-      <input type="text" id="pNameInput" placeholder="Rubuta sunanka..." />
-      <label style="display:block; margin-bottom:6px;">Zaɓi hoton profile:</label>
-      <input type="file" id="pPhotoInput" accept="image/*" />
-      <button type="button" id="saveProfileBtn">Ajiye Profile</button>
-      <p id="profileMsg" class="msg"></p>
-
-      <hr style="border-color:#333; margin:14px 0;" />
-      <h4>Ɗora Post / Abu (Ba tare da canza hoton profile ba)</h4>
-      <input type="text" id="quickPostInput" placeholder="Rubuta abin da kake son ɗorawa..." />
-      <button type="button" id="quickPostBtn">Ɗora Yanzu</button>
-      <p id="quickPostMsg" class="msg"></p>
-    </div>
-
-    <!-- SEND & RECEIVE (ROOM CODE) + BLUETOOTH -->
-    <div class="box">
-      <h3>LARRR Share (Send / Receive Room Code & Bluetooth)</h3>
-      <div class="row">
-        <div>
-          <h4>Send (Turawa)</h4>
-          <input type="file" id="sendFileInput" />
-          <button type="button" id="genCodeBtn">Samar Da Room Code</button>
-          <p id="genCodeResult" class="msg"></p>
-          <button type="button" class="sec" id="copyRoomCodeBtn" style="display:none;">Kwafi Room Code</button>
-        </div>
-        <div>
-          <h4>Receive (Karɓa)</h4>
-          <input type="text" id="recvCodeInput" placeholder="Saka Room Code (misali LR-8324)" />
-          <button type="button" id="recvBtn">Karɓi Fayil</button>
-          <p id="recvResult" class="msg"></p>
-        </div>
-      </div>
-      <div style="margin-top:12px;">
-        <button type="button" class="sec" id="btBtn">Turi Ta Bluetooth</button>
-        <p id="btMsg" class="msg"></p>
-      </div>
-    </div>
-
-    <!-- BIYAN WAKA (N500) KO TALLA (N100) -->
-    <div class="box">
-      <h3>Biya Domin Ɗora Waƙa (₦500) ko Talla (₦100)</h3>
-      <p><strong>Banki:</strong> OPay</p>
-      <p><strong>Suna:</strong> IBRAHIM MUHAMMAD AUWAL</p>
-      <p>
-        <strong>Account Number:</strong> <span id="opayNum">9075090909</span>
-        <button type="button" class="sec" id="copyOpayBtn" style="margin-left:8px; padding:6px 10px;">Kwafi</button>
-      </p>
-      <select id="payPlan">
-        <option value="500">Ɗora Waƙa — ₦500</option>
-        <option value="100">Tallar Kaya — ₦100</option>
-      </select>
-      <input type="text" id="payRef" placeholder="Saka sunan mai tura kuɗi ko lambar shaida..." />
-      <button type="button" id="payConfirmBtn">Na Tura Kuɗin</button>
-      <p id="payMsg" class="msg"></p>
-    </div>
-
-    <!-- SEARCH -->
-    <div class="box">
-      <h3>Bincike (Search)</h3>
-      <input type="text" id="searchInput" placeholder="Rubuta abin da kake nema..." />
-      <button type="button" id="searchBtn">Bincika</button>
-      <div id="searchResults" class="msg"></div>
-    </div>
-
-    <!-- SOCIAL HUB -->
-    <div class="box">
-      <h3>Dandalin Sada Zumunta</h3>
-      <div class="social-links row">
-        <a href="https://www.tiktok.com" target="_blank" rel="noopener">TikTok</a>
-        <a href="https://www.whatsapp.com" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="https://www.youtube.com" target="_blank" rel="noopener">YouTube</a>
-        <a href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a>
-        <a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://audiomack.com" target="_blank" rel="noopener">Audiomack</a>
-      </div>
-    </div>
-  </div>
+  <nav id="bottomNav" class="bottom-nav app-hidden">
+    <button type="button" class="nav-btn active" data-tab="tab-home" onclick="larrrTab('tab-home', this)">Gida</button>
+    <button type="button" class="nav-btn" data-tab="tab-share" onclick="larrrTab('tab-share', this)">Share</button>
+    <button type="button" class="nav-btn" data-tab="tab-pay" onclick="larrrTab('tab-pay', this)">Biya</button>
+  </nav>
 
   <script>
-    var KEY_AUTH = "larrr_auth_v1";
-    var KEY_PROF = "larrr_prof_v1";
-    var KEY_CODE = "larrr_last_code_v1";
+    var KEY_AUTH = "larrr_auth_v4";
+    var KEY_PROF = "larrr_prof_v4";
+    var KEY_CODE = "larrr_code_v4";
+    var lastCode = "";
+    var tempAvatar = "";
 
-    var loginBox = document.getElementById("loginBox");
-    var mainApp = document.getElementById("mainApp");
-    var loginMsg = document.getElementById("loginMsg");
-
-    function showApp() {
-      loginBox.style.display = "none";
-      mainApp.style.display = "block";
+    function openApp() {
+      document.getElementById("loginBox").classList.add("app-hidden");
+      document.getElementById("mainApp").classList.remove("app-hidden");
+      document.getElementById("bottomNav").classList.remove("app-hidden");
     }
 
-    if (localStorage.getItem(KEY_AUTH) === "1") {
-      showApp();
-    }
-
-    document.getElementById("loginBtn").onclick = function () {
+    function larrrLogin() {
       var u = document.getElementById("loginUser").value.trim();
       var p = document.getElementById("loginPass").value.trim();
+      var msg = document.getElementById("loginMsg");
       if (!u || !p) {
-        loginMsg.textContent = "Don Allah rubuta Username da Password.";
+        msg.textContent = "Don Allah rubuta Username da Password.";
         return;
       }
-      localStorage.setItem(KEY_AUTH, "1");
-      var saved = localStorage.getItem(KEY_PROF);
-      var prof = saved ? JSON.parse(saved) : {};
-      if (!prof.name) {
-        prof.name = u;
+      try { localStorage.setItem(KEY_AUTH, "1"); } catch (e) {}
+      var prof = { name: u, photo: tempAvatar };
+      try {
+        var saved = localStorage.getItem(KEY_PROF);
+        if (saved) {
+          var parsed = JSON.parse(saved);
+          if (parsed && parsed.name) prof.name = parsed.name;
+          if (parsed && parsed.photo) prof.photo = parsed.photo;
+        }
         localStorage.setItem(KEY_PROF, JSON.stringify(prof));
-        renderProf(prof);
-      }
-      showApp();
-    };
+      } catch (e) {}
+      renderProf(prof);
+      openApp();
+    }
 
-    document.getElementById("logoutBtn").onclick = function () {
-      localStorage.removeItem(KEY_AUTH);
-      mainApp.style.display = "none";
-      loginBox.style.display = "block";
-    };
+    function larrrLogout() {
+      try { localStorage.removeItem(KEY_AUTH); } catch (e) {}
+      document.getElementById("mainApp").classList.add("app-hidden");
+      document.getElementById("bottomNav").classList.add("app-hidden");
+      document.getElementById("loginBox").classList.remove("app-hidden");
+    }
 
-    var tempAvatar = "";
+    function larrrTab(targetId, btn) {
+      var navs = document.querySelectorAll(".nav-btn");
+      var panels = document.querySelectorAll(".tab-panel");
+      for (var i = 0; i < navs.length; i++) navs[i].classList.remove("active");
+      for (var j = 0; j < panels.length; j++) panels[j].classList.remove("active");
+      if (btn) btn.classList.add("active");
+      var el = document.getElementById(targetId);
+      if (el) el.classList.add("active");
+    }
+
     function renderProf(prof) {
       if (!prof) return;
       if (prof.name) {
@@ -178,135 +222,117 @@ meta charset="UTF-8" />
       }
     }
 
-    var existingProf = localStorage.getItem(KEY_PROF);
-    if (existingProf) {
-      try { renderProf(JSON.parse(existingProf)); } catch (e) {}
-    }
-
-    document.getElementById("pPhotoInput").onchange = function (e) {
-      var file = e.target.files && e.target.files[0];
-      if (!file) return;
-      var reader = new FileReader();
-      reader.onload = function () {
-        tempAvatar = reader.result;
-        document.getElementById("pAvatar").src = tempAvatar;
-      };
-      reader.readAsDataURL(file);
-    };
-
-    document.getElementById("saveProfileBtn").onclick = function () {
+    function larrrSaveProfile() {
       var n = document.getElementById("pNameInput").value.trim();
       if (!n) {
         document.getElementById("profileMsg").textContent = "Rubuta suna tukuna.";
         return;
       }
       var data = { name: n, photo: tempAvatar };
-      localStorage.setItem(KEY_PROF, JSON.stringify(data));
+      try { localStorage.setItem(KEY_PROF, JSON.stringify(data)); } catch (e) {}
       renderProf(data);
       document.getElementById("profileMsg").textContent = "An adana profile ɗin.";
-    };
+    }
 
-    document.getElementById("quickPostBtn").onclick = function () {
+    function larrrQuickPost() {
       var txt = document.getElementById("quickPostInput").value.trim();
       var who = document.getElementById("pNameDisplay").textContent;
       if (!txt) {
         document.getElementById("quickPostMsg").textContent = "Rubuta abin da za a ɗora tukuna.";
         return;
       }
-      document.getElementById("quickPostMsg").textContent = "An ɗora: '" + txt + "' ta account ɗin " + who + " (ba tare da canza hoton profile ba).";
-    };
+      document.getElementById("quickPostMsg").textContent = "An ɗora: '" + txt + "' ta account ɗin " + who + ".";
+    }
 
-    var lastGeneratedCode = "";
-    document.getElementById("genCodeBtn").onclick = function () {
+    function larrrGenCode() {
       var f = document.getElementById("sendFileInput").files[0];
       if (!f) {
-        document.getElementById("genCodeResult").textContent = "Zaɓi fayil tukuna kafin ka samar da Room Code.";
+        document.getElementById("genCodeResult").textContent = "Zaɓi fayil tukuna.";
         return;
       }
-      var num = Math.floor(1000 + Math.random() * 9000);
-      lastGeneratedCode = "LR-" + num;
-      localStorage.setItem(KEY_CODE, JSON.stringify({ code: lastGeneratedCode, name: f.name }));
-      document.getElementById("genCodeResult").textContent = "Room Code: " + lastGeneratedCode + " (" + f.name + ")";
-      document.getElementById("copyRoomCodeBtn").style.display = "inline-block";
-    };
+      lastCode = "LR-" + Math.floor(1000 + Math.random() * 9000);
+      try { localStorage.setItem(KEY_CODE, JSON.stringify({ code: lastCode, name: f.name })); } catch (e) {}
+      document.getElementById("genCodeResult").textContent = "Room Code: " + lastCode + " (" + f.name + ")";
+      document.getElementById("copyRoomCodeBtn").style.display = "block";
+    }
 
-    function copyText(text, msgEl) {
+    function copyText(text, targetEl) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(function () {
-          msgEl.textContent = "An kwafi: " + text;
+          targetEl.textContent = "An kwafi: " + text;
         }).catch(function () {
-          msgEl.textContent = "Kwafi wannan da hannu: " + text;
+          targetEl.textContent = "Kwafi wannan: " + text;
         });
       } else {
-        msgEl.textContent = "Kwafi wannan da hannu: " + text;
+        targetEl.textContent = "Kwafi wannan: " + text;
       }
     }
 
-    document.getElementById("copyRoomCodeBtn").onclick = function () {
-      copyText(lastGeneratedCode, document.getElementById("genCodeResult"));
-    };
+    function larrrCopyRoom() { copyText(lastCode, document.getElementById("genCodeResult")); }
+    function larrrCopyOpay() { copyText("9075090909", document.getElementById("payMsg")); }
 
-    document.getElementById("recvBtn").onclick = function () {
+    function larrrRecv() {
       var c = document.getElementById("recvCodeInput").value.trim().toUpperCase();
       var el = document.getElementById("recvResult");
-      if (!c) {
-        el.textContent = "Saka Room Code tukuna.";
-        return;
-      }
-      var savedRoom = localStorage.getItem(KEY_CODE);
-      if (savedRoom) {
-        try {
-          var obj = JSON.parse(savedRoom);
-          if (obj.code === c) {
-            el.textContent = "An samu fayil mai suna: " + obj.name + " da lambar " + c + ".";
-            return;
-          }
-        } catch (e) {}
-      }
-      el.textContent = "Ana neman lambar " + c + ". Idan ba a wannan na'urar aka samar da shi ba, haɗa storage/server na Room Code.";
-    };
+      if (!c) { el.textContent = "Saka Room Code tukuna."; return; }
+      try {
+        var saved = localStorage.getItem(KEY_CODE);
+        if (saved) {
+          var obj = JSON.parse(saved);
+          if (obj.code === c) { el.textContent = "An samu fayil: " + obj.name + " (" + c + ")."; return; }
+        }
+      } catch (e) {}
+      el.textContent = "Ana duba lambar " + c + ". Don karɓa a wata waya dabam, ana buƙatar cloud/server.";
+    }
 
-    document.getElementById("btBtn").onclick = function () {
+    function larrrBT() {
       var btEl = document.getElementById("btMsg");
       if (navigator.bluetooth && navigator.bluetooth.requestDevice) {
         navigator.bluetooth.requestDevice({ acceptAllDevices: true })
-          .then(function (dev) {
-            btEl.textContent = "An haɗa da na'urar Bluetooth: " + (dev.name || "Na'ura");
-          })
-          .catch(function () {
-            btEl.textContent = "An rufe zaɓin Bluetooth ko na'urar ba ta goyi bayan Web Bluetooth ba.";
-          });
+          .then(function (dev) { btEl.textContent = "An haɗa da na'ura: " + (dev.name || "Bluetooth Device"); })
+          .catch(function () { btEl.textContent = "An rufe zaɓin Bluetooth ko na'urar ba ta goyi bayan Web Bluetooth ba."; });
       } else {
-        btEl.textContent = "Wannan browser ba ta goyon bayan Web Bluetooth kai tsaye; yi amfani da Room Code ko Share na waya.";
+        btEl.textContent = "Wannan browser ba ta goyon bayan Web Bluetooth kai tsaye; yi amfani da Room Code.";
       }
-    };
+    }
 
-    document.getElementById("copyOpayBtn").onclick = function () {
-      copyText("9075090909", document.getElementById("payMsg"));
-    };
-
-    document.getElementById("payConfirmBtn").onclick = function () {
+    function larrrPayConfirm() {
       var plan = document.getElementById("payPlan").value;
       var ref = document.getElementById("payRef").value.trim();
-      if (!ref) {
-        document.getElementById("payMsg").textContent = "Saka sunan mai tura kuɗi ko lambar shaida tukuna.";
-        return;
-      }
-      document.getElementById("payMsg").textContent = "An karɓi bayanin biyan ₦" + plan + " (" + ref + ") zuwa OPay 9075090909. Duba alert ɗinku don tabbatarwa.";
-    };
+      if (!ref) { document.getElementById("payMsg").textContent = "Saka sunan mai tura kuɗi ko lambar shaida tukuna."; return; }
+      document.getElementById("payMsg").textContent = "An karɓi bayanin biyan ₦" + plan + " (" + ref + ") zuwa OPay 9075090909.";
+    }
 
-    
-        'Bincika "' + q + '" a: ' +
-        '<a href="https://www.google.com/search?q=' + enc + '" target="_blank" rel="noopener" style="color:#6ea8fe;">Google</a> | ' +
-        '<a href="https://www.youtube.com/results?search_query=' + enc + '" target="_blank" rel="noopener" style="color:#6ea8fe;">YouTube</a>';
-    };
+    function larrrSearch() {
+      var q = document.getElementById("searchInput").value.trim();
+      var out = document.getElementById("searchResults");
+      if (!q) { out.textContent = "Rubuta abin da kake nema tukuna."; return; }
+      var enc = encodeURIComponent(q);
+      out.innerHTML = 'Bincika "' + q + '" a: <a href="https://www.google.com/search?q=' + enc + '" target="_blank" rel="noopener" style="color:#60a5fa;">Google</a> | <a href="https://www.youtube.com/results?search_query=' + enc + '" target="_blank" rel="noopener" style="color:#60a5fa;">YouTube</a>';
+    }
+
+    document.getElementById("pPhotoInput").addEventListener("change", function (e) {
+      var file = e.target.files && e.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function () { tempAvatar = reader.result; document.getElementById("pAvatar").src = tempAvatar; };
+      reader.readAsDataURL(file);
+    });
 
     function updateNet() {
-      document.getElementById("netStatus").textContent = navigator.onLine ? "Online (Akwai intanet)" : "Offline (Babu intanet)";
+      var el = document.getElementById("netStatus");
+      if (navigator.onLine) { el.textContent = "Online"; el.style.color = "#9ee493"; }
+      else { el.textContent = "Offline"; el.style.color = "#fca5a5"; }
     }
     window.addEventListener("online", updateNet);
     window.addEventListener("offline", updateNet);
     updateNet();
+
+    try {
+      if (localStorage.getItem(KEY_AUTH) === "1") openApp();
+      var existingProf = localStorage.getItem(KEY_PROF);
+      if (existingProf) renderProf(JSON.parse(existingProf));
+    } catch (e) {}
   </script>
 </body>
 </html>
