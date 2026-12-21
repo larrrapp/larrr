@@ -1,449 +1,96 @@
-style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
-    body {
-      margin: 0;
-      padding: 0 0 84px 0;
-      background: radial-gradient(circle at top, #1d1638 0%, #0b0e17 55%);
-      color: #f8fafc;
-      min-height: 100vh;
-    }
-    .topbar {
-      position: sticky; top: 0; z-index: 30;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 16px;
-      background: rgba(15, 20, 36, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid #2b3252;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 18px; letter-spacing: 0.4px; }
-    .logo {
-      width: 36px; height: 36px; border-radius: 12px;
-      background: linear-gradient(135deg, #7c3aed, #06b6d4, #10b981);
-      display: flex; align-items: center; justify-content: center;
-      color: #fff; font-weight: 900; box-shadow: 0 6px 18px rgba(124, 58, 237, 0.35);
-    }
-    .pill {
-      font-size: 12px; padding: 5px 10px; border-radius: 999px;
-      background: #17253b; border: 1px solid #2c4c7e; color: #67e8f9; font-weight: 700;
-    }
-    .container { max-width: 780px; margin: 0 auto; padding: 14px; }
-    .card {
-      background: rgba(20, 27, 45, 0.95);
-      border: 1px solid #2a3554;
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
-    }
-    .title { margin: 0 0 10px 0; font-size: 16px; font-weight: 800; color: #fff; }
-    .sub { margin: 10px 0 6px 0; font-size: 13px; color: #cbd5e1; }
-    input, textarea, select, button { font-size: 14px; border-radius: 12px; }
-    input, textarea, select {
-      width: 100%; padding: 11px 12px; margin-bottom: 10px;
-      background: #0b101d; color: #f8fafc; border: 1px solid #303d61;
-    }
-    textarea { min-height: 76px; resize: vertical; }
-    button {
-      padding: 11px 14px; border: none; font-weight: 800; cursor: pointer;
-      background: linear-gradient(135deg, #7c3aed, #2563eb); color: #fff;
-    }
-    button.alt { background: #1e293b; border: 1px solid #3b4968; color: #e2e8f0; }
-    button.ok { background: linear-gradient(135deg, #059669, #0d9488); }
-    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
-    .avatar { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; border: 2px solid #7c3aed; background: #1e293b; }
-    .status-item {
-      background: #0d1322; border: 1px solid #263352; border-radius: 16px;
-      padding: 12px; margin-bottom: 12px;
-    }
-    .status-img { width: 100%; max-height: 360px; object-fit: cover; border-radius: 12px; margin-top: 8px; }
-    .status-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #94a3b8; }
-    canvas {
-      width: 100%; max-height: 380px; border-radius: 14px;
-      background: #090d16; border: 1px solid #334155; display: block; margin: 10px 0;
-    }
-    .chat-box { max-height: 340px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
-    .bubble { padding: 11px 13px; border-radius: 14px; font-size: 14px; line-height: 1.45; max-width: 88%; white-space: pre-wrap; }
-    .bubble.user { align-self: flex-end; background: #4f46e5; color: #fff; }
-    .bubble.ai { align-self: flex-start; background: #162036; border: 1px solid #2d3e63; color: #e2e8f0; }
-    .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
-    .chip { padding: 7px 11px; border-radius: 999px; font-size: 12px; background: #182238; border: 1px solid #314369; color: #c4b5fd; cursor: pointer; }
-    .social-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .social-link {
-      text-align: center; padding: 11px 8px; border-radius: 12px;
-      background: #172136; border: 1px solid #2d3b5c; color: #fff; text-decoration: none; font-weight: 700; font-size: 13px;
-    }
-    .tab { display: none; }
-    .tab.active { display: block; }
-    .msg { font-size: 13px; color: #67e8f9; margin: 6px 0 0 0; }
-    .bottom-nav {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
-      display: flex; justify-content: space-around;
-      background: rgba(13, 18, 32, 0.96); border-top: 1px solid #293352; padding: 7px 4px;
-    }
-    .nav-btn {
-      flex: 1; background: transparent; color: #94a3b8; padding: 6px 4px;
-      font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 2px; border-radius: 12px;
-    }
-    .nav-btn.active { background: rgba(124, 58, 237, 0.22); color: #fff; border: 1px solid rgba(139, 92, 246, 0.45); }
-    .nav-ic { font-size: 16px; line-height: 1; }
+<!DOCTYPE html>
+<html lang="ha">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LARRR</title>
+  <style>
+    :root{--bg:#0b1020;--card:#151d36;--a:#8b5cf6;--b:#06b6d4;--t:#f8fafc}
+    body.gold{--bg:#1b110c;--card:#2b1b14;--a:#f59e0b;--b:#ec4899}
+    body.cyber{--bg:#071924;--card:#0f2b3d;--a:#06b6d4;--b:#22c55e}
+    *{box-sizing:border-box;font-family:system-ui,sans-serif}
+    body{margin:0;padding:14px 14px 86px;background:var(--bg);color:var(--t)}
+    .card{max-width:760px;margin:0 auto 12px;background:var(--card);padding:14px;border-radius:18px}
+    .row{display:flex;gap:8px;flex-wrap:wrap}
+    button,input,textarea{width:100%;padding:10px;border-radius:12px;border:0;margin-bottom:8px;font-size:14px}
+    input,textarea{background:#090e1a;color:#fff}
+    button{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;font-weight:800;cursor:pointer}
+    .themes button{flex:1;min-width:95px}
+    .socials{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .socials a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border-radius:14px;color:#fff;text-decoration:none;font-weight:800;font-size:12px}
+    .tt{background:#111827;border:1px solid #fe2c55}.am{background:#ea580c}.yt{background:#dc2626}.fb{background:#1877f2}.ig{background:#db2777}.wa{background:#16a34a}
+    svg{width:22px;height:22px;fill:currentColor}
+    canvas{width:100%;max-height:320px;background:#070b14;border-radius:12px;display:block;margin-bottom:8px}
+    .tab{display:none}.tab.active{display:block}
+    .nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#0d1326;padding:6px;gap:4px}
+    .nav button{margin:0;flex:1;font-size:12px;padding:9px 4px;background:transparent}
+    .nav button.active{background:linear-gradient(135deg,var(--a),var(--b))}
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <div class="logo">L</div>
-      <span>LARRR</span>
+  <section id="home" class="tab active">
+    <div class="card">
+      <h3>LARRR — DAN KANO ONTOP</h3>
+      <div class="row themes">
+        <button onclick="setT('')">Neon Violet</button>
+        <button onclick="setT('gold')">Sunset Gold</button>
+        <button onclick="setT('cyber')">Ocean Cyber</button>
+      </div>
+      <input id="pname" placeholder="Sunan profile...">
+      <button onclick="saveP()">Ajiye Profile</button>
+      <p id="pmsg"></p>
     </div>
-    <span id="netPill" class="pill">Kyauta • Online</span>
-  </header>
-
-  <div class="container">
-    <section id="tab-home" class="tab active">
-      <div class="card">
-        <div class="row">
-          <img id="avatarImg" class="avatar" src="" alt="Profile">
-          <div style="flex:1;">
-            <div id="profileNameText" style="font-size:17px; font-weight:900;">DAN KANO ONTOP</div>
-            <div style="font-size:12px; color:#94a3b8;">Studio &amp; Creator Hub • 100% Kyauta</div>
-          </div>
-        </div>
-        <div class="sub">Gyara suna ko hoton profile:</div>
-        <input id="profileNameInput" type="text" placeholder="Sunan profile...">
-        <input id="profilePhotoInput" type="file" accept="image/*">
-        <button class="alt" onclick="saveProfile()">Ajiye Profile</button>
-        <p id="profileMsg" class="msg"></p>
-      </div>
-
-      <div class="card">
-        <h3 class="title">Bincike Mai Amsa (Search)</h3>
-        <input id="searchInput" type="text" placeholder="Rubuta tambaya ko abin da kake nema...">
-        <button onclick="runSearch()">Bincika Yanzu</button>
-        <div id="searchOutput" class="status-item" style="display:none; margin-top:10px;"></div>
-      </div>
-
-      <div class="card">
-        <h3 class="title">Dandalin Sada Zumunta</h3>
-        <div class="social-grid">
-          <a class="social-link" href="https://www.tiktok.com" target="_blank" rel="noopener">TikTok</a>
-          <a class="social-link" href="https://audiomack.com" target="_blank" rel="noopener">Audiomack</a>
-          <a class="social-link" href="https://www.youtube.com" target="_blank" rel="noopener">YouTube</a>
-          <a class="social-link" href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a>
-          <a class="social-link" href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a>
-          <a class="social-link" href="https://www.whatsapp.com" target="_blank" rel="noopener">WhatsApp</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="tab-status" class="tab">
-      <div class="card">
-        <h3 class="title">Ɗora Status Mai Hoto (Kyauta)</h3>
-        <textarea id="statusText" placeholder="Rubuta abin da ke ranka, waƙa, ko sanarwa..."></textarea>
-        <label class="sub" style="display:block;">Zaɓi hoto don Status:</label>
-        <input id="statusPhoto" type="file" accept="image/*">
-        <button class="ok" onclick="addStatus()" style="width:100%;">Wallafa Status</button>
-        <p id="statusMsg" class="msg"></p>
-      </div>
-      <div id="statusFeed"></div>
-    </section>
-
-    <section id="tab-edit" class="tab">
-      <div class="card">
-        <h3 class="title">LARRR Photo Editor</h3>
-        <input id="editPhotoInput" type="file" accept="image/*">
-        <canvas id="editCanvas" width="600" height="360"></canvas>
-
-        <div class="grid-2">
-          <div>
-            <label class="sub" style="display:block;">Haske (Brightness): <span id="bVal">100%</span></label>
-            <input id="brightRange" type="range" min="40" max="160" value="100" oninput="renderCanvas()">
-          </div>
-          <div>
-            <label class="sub" style="display:block;">Contrast: <span id="cVal">100%</span></label>
-            <input id="contrastRange" type="range" min="40" max="180" value="100" oninput="renderCanvas()">
-          </div>
-        </div>
-
-        <input id="overlayText" type="text" placeholder="Rubuta rubutu a kan hoto (misali: DAN KANO ONTOP)...">
-        <div class="grid-2">
-          <button class="alt" onclick="toggleGray()">Baki &amp; Fari</button>
-          <button class="alt" onclick="flipPhoto()">Juya Hoto (Flip)</button>
-          <button onclick="renderCanvas()">Saka Rubutu A Hoto</button>
-          <button class="ok" onclick="downloadPhoto()">Ajiye / Sauke Hoto</button>
-        </div>
-        <p id="editMsg" class="msg"></p>
-      </div>
-    </section>
-
-    <section id="tab-ai" class="tab">
-      <div class="card">
-        <h3 class="title">LARRR AI (Tambaya &amp; Rubutu)</h3>
-        <div class="chips">
-          <span class="chip" onclick="quickAsk('Rubuta baiti 4 na waƙar Hausa hip-hop')">Waƙar Hausa</span>
-          <span class="chip" onclick="quickAsk('Bani ra’ayin skit na barkwanci')">Ra’ayin Skit</span>
-          <span class="chip" onclick="quickAsk('Yaya zan inganta kallon TikTok?')">TikTok Tips</span>
-        </div>
-        <div id="chatBox" class="chat-box">
-          <div class="bubble ai">Sannu DAN KANO ONTOP! Yi mini tambaya ko ka nemi rubutun waƙa/skit a nan.</div>
-        </div>
-        <div class="row">
-          <input id="aiInput" type="text" placeholder="Rubuta tambayarka..." style="flex:1; margin-bottom:0;">
-          <button onclick="sendAi()">Tura</button>
-        </div>
-      </div>
-    </section>
-
-    <section id="tab-share" class="tab">
-      <div class="card">
-        <h3 class="title">LARRR Share (Room Code)</h3>
-        <input id="shareFile" type="file">
-        <button onclick="makeRoomCode()" style="width:100%;">Samar Da Room Code</button>
-        <p id="shareOut" class="msg"></p>
-      </div>
-    </section>
-  </div>
-
-  <nav class="bottom-nav">
-    <button class="nav-btn active" onclick="openTab('tab-home', this)"><span class="nav-ic">🏠</span>Gida</button>
-    <button class="nav-btn" onclick="openTab('tab-status', this)"><span class="nav-ic">🖼️</span>Status</button>
-    <button class="nav-btn" onclick="openTab('tab-edit', this)"><span class="nav-ic">✂️</span>Edit</button>
-    <button class="nav-btn" onclick="openTab('tab-ai', this)"><span class="nav-ic">🤖</span>AI</button>
-    <button class="nav-btn" onclick="openTab('tab-share', this)"><span class="nav-ic">🔗</span>Share</button>
+    <div class="card socials">
+      <a class="tt" href="https://www.tiktok.com" target="_blank"><svg viewBox="0 0 24 24"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.2V2h-3.4v13.7a2.9 2.9 0 1 1-2-2.8V9.4a6.3 6.3 0 1 0 5.4 6.2V9a8.2 8.2 0 0 0 4.8 1.5V7.1a4.8 4.8 0 0 1-1-.4z"/></svg>TikTok</a>
+      <a class="am" href="https://audiomack.com" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 3 3 9v6l9 6 9-6V9l-9-6z"/></svg>Audiomack</a>
+      <a class="yt" href="https://www.youtube.com" target="_blank"><svg viewBox="0 0 24 24"><path d="M23 7a3 3 0 0 0-2-2C19 4.5 12 4.5 12 4.5s-7 0-9 .5a3 3 0 0 0-2 2A31 31 0 0 0 0 12a31 31 0 0 0 1 5 3 3 0 0 0 2 2c2 .5 9 .5 9 .5s7 0 9-.5a3 3 0 0 0 2-2 31 31 0 0 0 1-5 31 31 0 0 0-1-5zM10 15V9l5 3-5 3z"/></svg>YouTube</a>
+      <a class="fb" href="https://www.facebook.com" target="_blank"><svg viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1 0-2 2-2h1.5V2.1C16 2 14.5 2 14 2c-2.2 0-4 1.5-4 4.5v3H7v4h3V22h4v-8.5z"/></svg>Facebook</a>
+      <a class="ig" href="https://www.instagram.com" target="_blank"><svg viewBox="0 0 24 24"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm4.2 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>Instagram</a>
+      <a class="wa" href="https://www.whatsapp.com" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2z"/></svg>WhatsApp</a>
+    </div>
+  </section>
+  <section id="status" class="tab">
+    <div class="card">
+      <textarea id="stxt" placeholder="Rubuta status..."></textarea>
+      <input id="simg" type="file" accept="image/*">
+      <button onclick="addS()">Wallafa Status</button>
+      <div id="sfeed"></div>
+    </div>
+  </section>
+  <section id="edit" class="tab">
+    <div class="card">
+      <input id="eimg" type="file" accept="image/*">
+      <canvas id="cv" width="600" height="320"></canvas>
+      <input id="etxt" placeholder="Rubutu a kan hoto...">
+      <button onclick="drawC()">Saka Rubutu</button>
+      <button onclick="dlC()">Sauke Hoto</button>
+    </div>
+  </section>
+  <section id="ai" class="tab">
+    <div class="card">
+      <input id="aq" placeholder="Tambayi LARRR AI...">
+      <button onclick="askA()">Tura</button>
+      <div id="aout"></div>
+    </div>
+  </section>
+  <nav class="nav">
+    <button class="active" onclick="tab('home',this)">Gida</button>
+    <button onclick="tab('status',this)">Status</button>
+    <button onclick="tab('edit',this)">Edit</button>
+    <button onclick="tab('ai',this)">AI</button>
   </nav>
-
   <script>
-    var KEY_PROF = "larrr_studio_prof_v1";
-    var KEY_STATUS = "larrr_studio_status_v1";
-    var tempAvatar = "";
-    var editorImg = null;
-    var grayOn = false;
-    var flipX = 1;
-
-    function openTab(id, btn) {
-      document.querySelectorAll(".tab").forEach(function (t) { t.classList.remove("active"); });
-      document.querySelectorAll(".nav-btn").forEach(function (b) { b.classList.remove("active"); });
-      document.getElementById(id).classList.add("active");
-      if (btn) btn.classList.add("active");
-    }
-
-    function saveProfile() {
-      var name = document.getElementById("profileNameInput").value.trim() || "DAN KANO ONTOP";
-      var data = { name: name, photo: tempAvatar };
-      try { localStorage.setItem(KEY_PROF, JSON.stringify(data)); } catch (e) {}
-      applyProfile(data);
-      document.getElementById("profileMsg").textContent = "An adana profile.";
-    }
-
-    function applyProfile(data) {
-      if (!data) return;
-      document.getElementById("profileNameText").textContent = data.name || "DAN KANO ONTOP";
-      document.getElementById("profileNameInput").value = data.name || "";
-      if (data.photo) {
-        tempAvatar = data.photo;
-        document.getElementById("avatarImg").src = data.photo;
-      }
-    }
-
-    document.getElementById("profilePhotoInput").addEventListener("change", function (e) {
-      var f = e.target.files && e.target.files[0];
-      if (!f) return;
-      var r = new FileReader();
-      r.onload = function () { tempAvatar = r.result; document.getElementById("avatarImg").src = tempAvatar; };
-      r.readAsDataURL(f);
-    });
-
-    function addStatus() {
-      var txt = document.getElementById("statusText").value.trim();
-      var f = document.getElementById("statusPhoto").files && document.getElementById("statusPhoto").files[0];
-      var author = document.getElementById("profileNameText").textContent;
-      if (!txt && !f) {
-        document.getElementById("statusMsg").textContent = "Rubuta status ko zaɓi hoto tukuna.";
-        return;
-      }
-      function finish(imgData) {
-        var list = getStatuses();
-        list.unshift({
-          id: Date.now(),
-          author: author,
-          text: txt,
-          photo: imgData || "",
-          time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-        });
-        try { localStorage.setItem(KEY_STATUS, JSON.stringify(list.slice(0, 20))); } catch (e) {}
-        document.getElementById("statusText").value = "";
-        document.getElementById("statusPhoto").value = "";
-        document.getElementById("statusMsg").textContent = "An wallafa status.";
-        renderStatuses();
-      }
-      if (f) {
-        var r = new FileReader();
-        r.onload = function () { finish(r.result); };
-        r.readAsDataURL(f);
-      } else {
-        finish("");
-      }
-    }
-
-    function getStatuses() {
-      try { return JSON.parse(localStorage.getItem(KEY_STATUS) || "[]"); } catch (e) { return []; }
-    }
-
-    function deleteStatus(id) {
-      var list = getStatuses().filter(function (x) { return x.id !== id; });
-      try { localStorage.setItem(KEY_STATUS, JSON.stringify(list)); } catch (e) {}
-      renderStatuses();
-    }
-
-    function renderStatuses() {
-      var feed = document.getElementById("statusFeed");
-      var list = getStatuses();
-      if (!list.length) {
-        feed.innerHTML = '<div class="card"><div class="sub" style="margin:0;">Babu status tukuna. Ɗora na farko a sama.</div></div>';
-        return;
-      }
-      feed.innerHTML = list.map(function (item) {
-        return '<div class="status-item">' +
-          '<div class="status-meta"><span><strong>' + esc(item.author) + '</strong> • ' + esc(item.time) + '</span>' +
-          '<button class="alt" style="padding:4px 9px; font-size:11px;" onclick="deleteStatus(' + item.id + ')">Goge</button></div>' +
-          (item.text ? '<div style="margin-top:8px; font-size:14px;">' + esc(item.text) + '</div>' : '') +
-          (item.photo ? '<img class="status-img" src="' + item.photo + '" alt="Status">' : '') +
-        '</div>';
-      }).join("");
-    }
-
-    function esc(s) {
-      return String(s || "").replace(/[&<>"']/g, function (c) {
-        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-      });
-    }
-
-    document.getElementById("editPhotoInput").addEventListener("change", function (e) {
-      var f = e.target.files && e.target.files[0];
-      if (!f) return;
-      var r = new FileReader();
-      r.onload = function () {
-        var img = new Image();
-        img.onload = function () { editorImg = img; flipX = 1; renderCanvas(); };
-        img.src = r.result;
-      };
-      r.readAsDataURL(f);
-    });
-
-    function toggleGray() { grayOn = !grayOn; renderCanvas(); }
-    function flipPhoto() { flipX = flipX === 1 ? -1 : 1; renderCanvas(); }
-
-    function renderCanvas() {
-      var c = document.getElementById("editCanvas");
-      var ctx = c.getContext("2d");
-      var b = document.getElementById("brightRange").value;
-      var ct = document.getElementById("contrastRange").value;
-      document.getElementById("bVal").textContent = b + "%";
-      document.getElementById("cVal").textContent = ct + "%";
-
-      ctx.clearRect(0, 0, c.width, c.height);
-      ctx.fillStyle = "#0b101d";
-      ctx.fillRect(0, 0, c.width, c.height);
-
-      if (editorImg) {
-        ctx.save();
-        ctx.filter = "brightness(" + b + "%) contrast(" + ct + "%)" + (grayOn ? " grayscale(100%)" : "");
-        if (flipX === -1) {
-          ctx.translate(c.width, 0);
-          ctx.scale(-1, 1);
-        }
-        ctx.drawImage(editorImg, 0, 0, c.width, c.height);
-        ctx.restore();
-      }
-
-      var txt = document.getElementById("overlayText").value.trim();
-      if (txt) {
-        ctx.font = "bold 28px system-ui, sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillStyle = "rgba(0,0,0,0.65)";
-        ctx.fillText(txt, c.width / 2 + 2, c.height - 28);
-        ctx.fillStyle = "#ffffff";
-        ctx.fillText(txt, c.width / 2, c.height - 30);
-      }
-    }
-
-    function downloadPhoto() {
-      var c = document.getElementById("editCanvas");
-      var a = document.createElement("a");
-      a.download = "larrr-edited.png";
-      a.href = c.toDataURL("image/png");
-      a.click();
-      document.getElementById("editMsg").textContent = "An sauke hoton.";
-    }
-
-    function runSearch() {
-      var q = document.getElementById("searchInput").value.trim();
-      var box = document.getElementById("searchOutput");
-      if (!q) return;
-      var enc = encodeURIComponent(q);
-      var answer = localAnswer(q);
-      box.style.display = "block";
-      box.innerHTML =
-        '<div style="font-weight:800; margin-bottom:6px;">Amsa:</div>' +
-        '<div style="font-size:14px; line-height:1.45; margin-bottom:8px;">' + esc(answer) + '</div>' +
-        '<div style="font-size:12px;">Duba ƙarin bayani: ' +
-        '<a href="https://www.google.com/search?q=' + enc + '" target="_blank" rel="noopener" style="color:#67e8f9;">Google</a> • ' +
-        '<a href="https://www.youtube.com/results?search_query=' + enc + '" target="_blank" rel="noopener" style="color:#67e8f9;">YouTube</a></div>';
-    }
-
-    function localAnswer(q) {
-      var s = q.toLowerCase();
-      if (s.indexOf("github") !== -1) return "GitHub shi ne wurin ajiye code da buga shafin LARRR kyauta.";
-      if (s.indexOf("tiktok") !== -1) return "Fara bidiyo da abin da ke jan hankali a daƙiƙa 2 na farko, sannan ka yi amfani da sauti mai tasiri.";
-      if (s.indexOf("waƙa") !== -1 || s.indexOf("song") !== -1) return "Haɗa kalangu/ganga da kafiya mai ɗorewa a ƙarshen kowane baiti.";
-      return "Wannan shafin ba shi da haɗin cloud AI kai tsaye; amma ga amsar farko a ciki kuma ka iya duba Google ko YouTube a ƙasa.";
-    }
-
-    function quickAsk(t) {
-      document.getElementById("aiInput").value = t;
-      sendAi();
-    }
-
-    function sendAi() {
-      var inp = document.getElementById("aiInput");
-      var q = inp.value.trim();
-      if (!q) return;
-      var box = document.getElementById("chatBox");
-      box.innerHTML += '<div class="bubble user">' + esc(q) + '</div>';
-      var reply = localAnswer(q);
-      if (q.toLowerCase().indexOf("baiti") !== -1 || q.toLowerCase().indexOf("waƙa") !== -1) {
-        reply = "Ga misalin kafiya:\n1. Mu tashi mu gina gobe da gaskiya\n2. A Kano da Arewa muna da fasaha\n3. Babu tsoro idan muka riƙe niyya\n4. LARRR na gaba har zuwa duniya.";
-      } else if (q.toLowerCase().indexOf("skit") !== -1) {
-        reply = "Ra’ayin skit: Mutum biyu — ɗaya na cewa ba ya buƙatar intanet, sai wayarsa ta makale a tsakiyar magana.";
-      }
-      box.innerHTML += '<div class="bubble ai">' + esc(reply) + '</div>';
-      box.scrollTop = box.scrollHeight;
-      inp.value = "";
-    }
-
-    function makeRoomCode() {
-      var f = document.getElementById("shareFile").files && document.getElementById("shareFile").files[0];
-      if (!f) {
-        document.getElementById("shareOut").textContent = "Zaɓi fayil tukuna.";
-        return;
-      }
-      var code = "LR-" + Math.floor(1000 + Math.random() * 9000);
-      document.getElementById("shareOut").textContent = "Room Code: " + code + " (" + f.name + ")";
-    }
-
-    function syncNet() {
-      var el = document.getElementById("netPill");
-      el.textContent = navigator.onLine ? "Kyauta • Online" : "Kyauta • Offline";
-    }
-    window.addEventListener("online", syncNet);
-    window.addEventListener("offline", syncNet);
-    syncNet();
-
-    try {
-      var p = JSON.parse(localStorage.getItem(KEY_PROF) || "null");
-      if (p) applyProfile(p);
-    } catch (e) {}
-    renderStatuses();
-    renderCanvas();
+    let img=null,st=JSON.parse(localStorage.getItem('lr_s')||'[]');
+    function setT(c){document.body.className=c;localStorage.setItem('lr_t',c)}
+    function tab(id,b){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');b.classList.add('active')}
+    function saveP(){const n=pname.value.trim()||'DAN KANO ONTOP';localStorage.setItem('lr_p',n);pmsg.textContent='An adana: '+n}
+    function addS(){const t=stxt.value.trim(),f=simg.files[0];const go=u=>{st.unshift({t,u});localStorage.setItem('lr_s',JSON.stringify(st.slice(0,15)));stxt.value='';simg.value='';showS()};if(f){const r=new FileReader();r.onload=()=>go(r.result);r.readAsDataURL(f)}else if(t)go('')}
+    function showS(){sfeed.innerHTML=st.map(x=>`<div style="margin:8px 0;padding:8px;background:#090e1a;border-radius:10px">${x.t||''}${x.u?`<img src="${x.u}" style="width:100%;border-radius:8px;margin-top:6px">`:''}</div>`).join('')}
+    eimg.onchange=()=>{const f=eimg.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{img=new Image();img.onload=drawC;img.src=r.result};r.readAsDataURL(f)}
+    function drawC(){const x=cv.getContext('2d');x.clearRect(0,0,600,320);if(img)x.drawImage(img,0,0,600,320);if(etxt.value){x.font='bold 26px system-ui';x.fillStyle='#fff';x.fillText(etxt.value,24,285)}}
+    function dlC(){const a=document.createElement('a');a.download='larrr.png';a.href=cv.toDataURL();a.click()}
+    function askA(){const q=aq.value.trim();if(!q)return;aout.innerHTML=`<p><b>Kai:</b> ${q}</p><p><b>LARRR AI:</b> Duba cikakken bayani a <a href="https://www.google.com/search?q=${encodeURIComponent(q)}" target="_blank" style="color:#67e8f9">Google</a>.</p>`}
+    setT(localStorage.getItem('lr_t')||'');pname.value=localStorage.getItem('lr_p')||'DAN KANO ONTOP';showS();
   </script>
 </body>
 </html>
