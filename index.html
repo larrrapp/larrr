@@ -3,24 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LARRR</title>
+  <meta name="theme-color" content="#7c3aed">
+  <title>LARRR — Super App</title>
   <style>
-    :root{--bg:#0b1020;--card:#151d36;--a:#8b5cf6;--b:#06b6d4;--t:#f8fafc}
+    :root{--bg:#0b1020;--card:#151d36;--a:#8b5cf6;--b:#06b6d4;--t:#f8fafc;--m:#94a3b8}
     body.gold{--bg:#1b110c;--card:#2b1b14;--a:#f59e0b;--b:#ec4899}
     body.cyber{--bg:#071924;--card:#0f2b3d;--a:#06b6d4;--b:#22c55e}
     *{box-sizing:border-box;font-family:system-ui,sans-serif}
-    body{margin:0;padding:14px 14px 86px;background:var(--bg);color:var(--t)}
-    .card{max-width:760px;margin:0 auto 12px;background:var(--card);padding:14px;border-radius:18px}
-    .row{display:flex;gap:8px;flex-wrap:wrap}
-    button,input,textarea{width:100%;padding:10px;border-radius:12px;border:0;margin-bottom:8px;font-size:14px}
-    input,textarea{background:#090e1a;color:#fff}
+    body{margin:0;padding:12px 12px 84px;background:var(--bg);color:var(--t)}
+    .top{display:flex;justify-content:space-between;align-items:center;max-width:780px;margin:0 auto 10px}
+    .badge{font-size:12px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.08)}
+    .card{max-width:780px;margin:0 auto 12px;background:var(--card);padding:14px;border-radius:18px}
+    input,textarea,select,button{width:100%;padding:10px;border-radius:12px;border:0;margin-bottom:8px;font-size:14px}
+    input,textarea,select{background:#090e1a;color:#fff}
     button{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;font-weight:800;cursor:pointer}
-    .themes button{flex:1;min-width:95px}
-    .socials{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-    .socials a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border-radius:14px;color:#fff;text-decoration:none;font-weight:800;font-size:12px}
-    .tt{background:#111827;border:1px solid #fe2c55}.am{background:#ea580c}.yt{background:#dc2626}.fb{background:#1877f2}.ig{background:#db2777}.wa{background:#16a34a}
-    svg{width:22px;height:22px;fill:currentColor}
-    canvas{width:100%;max-height:320px;background:#070b14;border-radius:12px;display:block;margin-bottom:8px}
+    button.ghost{background:rgba(255,255,255,.09)}
+    .row{display:flex;gap:8px;flex-wrap:wrap}
+    .row>*{flex:1;min-width:110px}
+    .item{background:#090e1a;padding:10px;border-radius:12px;margin-top:8px}
+    .muted{color:var(--m);font-size:12px}
     .tab{display:none}.tab.active{display:block}
     .nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#0d1326;padding:6px;gap:4px}
     .nav button{margin:0;flex:1;font-size:12px;padding:9px 4px;background:transparent}
@@ -28,69 +29,140 @@
   </style>
 </head>
 <body>
+  <div class="top">
+    <strong>LARRR • DAN KANO ONTOP</strong>
+    <span id="netBadge" class="badge">Ana dubawa...</span>
+  </div>
+
   <section id="home" class="tab active">
     <div class="card">
-      <h3>LARRR — DAN KANO ONTOP</h3>
-      <div class="row themes">
-        <button onclick="setT('')">Neon Violet</button>
-        <button onclick="setT('gold')">Sunset Gold</button>
-        <button onclick="setT('cyber')">Ocean Cyber</button>
+      <h3>Launi &amp; Profile</h3>
+      <div class="row">
+        <button onclick="setTheme('')">Neon Violet</button>
+        <button onclick="setTheme('gold')">Sunset Gold</button>
+        <button onclick="setTheme('cyber')">Ocean Cyber</button>
       </div>
-      <input id="pname" placeholder="Sunan profile...">
-      <button onclick="saveP()">Ajiye Profile</button>
-      <p id="pmsg"></p>
+      <input id="pName" placeholder="Suna (misali DAN KANO ONTOP)">
+      <div class="row">
+        <input id="pAge" placeholder="Shekara">
+        <input id="pCity" placeholder="Gari / Jiha">
+      </div>
+      <textarea id="pBio" placeholder="Bayani / Sana'a (Waƙa, Skit, Barbershop, Gyaran Waya)..."></textarea>
+      <button onclick="saveProfile()">Ajiye Profile</button>
+      <div id="pView" class="muted"></div>
     </div>
-    <div class="card socials">
-      <a class="tt" href="https://www.tiktok.com" target="_blank"><svg viewBox="0 0 24 24"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.2V2h-3.4v13.7a2.9 2.9 0 1 1-2-2.8V9.4a6.3 6.3 0 1 0 5.4 6.2V9a8.2 8.2 0 0 0 4.8 1.5V7.1a4.8 4.8 0 0 1-1-.4z"/></svg>TikTok</a>
-      <a class="am" href="https://audiomack.com" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 3 3 9v6l9 6 9-6V9l-9-6z"/></svg>Audiomack</a>
-      <a class="yt" href="https://www.youtube.com" target="_blank"><svg viewBox="0 0 24 24"><path d="M23 7a3 3 0 0 0-2-2C19 4.5 12 4.5 12 4.5s-7 0-9 .5a3 3 0 0 0-2 2A31 31 0 0 0 0 12a31 31 0 0 0 1 5 3 3 0 0 0 2 2c2 .5 9 .5 9 .5s7 0 9-.5a3 3 0 0 0 2-2 31 31 0 0 0 1-5 31 31 0 0 0-1-5zM10 15V9l5 3-5 3z"/></svg>YouTube</a>
-      <a class="fb" href="https://www.facebook.com" target="_blank"><svg viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1 0-2 2-2h1.5V2.1C16 2 14.5 2 14 2c-2.2 0-4 1.5-4 4.5v3H7v4h3V22h4v-8.5z"/></svg>Facebook</a>
-      <a class="ig" href="https://www.instagram.com" target="_blank"><svg viewBox="0 0 24 24"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm4.2 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>Instagram</a>
-      <a class="wa" href="https://www.whatsapp.com" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2z"/></svg>WhatsApp</a>
+    <div class="card">
+      <h3>Creator &amp; Hustle Hub</h3>
+      <input id="cTitle" placeholder="Sunan waƙa / skit / sabis">
+      <input id="cLink" placeholder="Link (Audiomack / TikTok / YouTube / WhatsApp)">
+      <button onclick="addCreator()">Ƙara Aiki</button>
+      <div id="cList"></div>
     </div>
   </section>
+
   <section id="status" class="tab">
     <div class="card">
-      <textarea id="stxt" placeholder="Rubuta status..."></textarea>
-      <input id="simg" type="file" accept="image/*">
-      <button onclick="addS()">Wallafa Status</button>
-      <div id="sfeed"></div>
+      <h3>Status, Voice Note &amp; Tsaro</h3>
+      <textarea id="sText" placeholder="Rubuta status ko draft..."></textarea>
+      <input id="sAudio" type="file" accept="audio/*">
+      <div class="row">
+        <button onclick="postStatus(false)">Wallafa Status</button>
+        <button class="ghost" onclick="postStatus(true)">Ajiye Draft (Offline)</button>
+      </div>
+      <div id="sList"></div>
     </div>
-  </section>
-  <section id="edit" class="tab">
     <div class="card">
-      <input id="eimg" type="file" accept="image/*">
-      <canvas id="cv" width="600" height="320"></canvas>
-      <input id="etxt" placeholder="Rubutu a kan hoto...">
-      <button onclick="drawC()">Saka Rubutu</button>
-      <button onclick="dlC()">Sauke Hoto</button>
+      <h3>Masu Matsala (Block / Report)</h3>
+      <input id="bUser" placeholder="Sunan mutum ko link">
+      <button class="ghost" onclick="blockUser()">Block / Report</button>
+      <div id="bList" class="muted"></div>
     </div>
   </section>
-  <section id="ai" class="tab">
+
+  <section id="tools" class="tab">
     <div class="card">
-      <input id="aq" placeholder="Tambayi LARRR AI...">
-      <button onclick="askA()">Tura</button>
-      <div id="aout"></div>
+      <h3>Backup &amp; Restore</h3>
+      <div class="row">
+        <button onclick="exportBackup()">Sauke Backup (JSON)</button>
+        <button class="ghost" onclick="clearDrafts()">Share Drafts</button>
+      </div>
+      <textarea id="backupBox" placeholder="Backup bayanan LARRR zai bayyana a nan..."></textarea>
+    </div>
+    <div class="card">
+      <h3>AI Scene Prompt (Don ChatGPT / Gemini)</h3>
+      <input id="aiImgPrompt" placeholder="Misali: Sanya ni a mota mai kyau a Kano, hasken rana">
+      <button onclick="copyPrompt()">Samar Da Prompt</button>
+      <div id="aiPromptOut" class="item muted"></div>
     </div>
   </section>
+
   <nav class="nav">
-    <button class="active" onclick="tab('home',this)">Gida</button>
-    <button onclick="tab('status',this)">Status</button>
-    <button onclick="tab('edit',this)">Edit</button>
-    <button onclick="tab('ai',this)">AI</button>
+    <button class="active" onclick="openTab('home',this)">Gida</button>
+    <button onclick="openTab('status',this)">Status</button>
+    <button onclick="openTab('tools',this)">Backup &amp; AI</button>
   </nav>
+
   <script>
-    let img=null,st=JSON.parse(localStorage.getItem('lr_s')||'[]');
-    function setT(c){document.body.className=c;localStorage.setItem('lr_t',c)}
-    function tab(id,b){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');b.classList.add('active')}
-    function saveP(){const n=pname.value.trim()||'DAN KANO ONTOP';localStorage.setItem('lr_p',n);pmsg.textContent='An adana: '+n}
-    function addS(){const t=stxt.value.trim(),f=simg.files[0];const go=u=>{st.unshift({t,u});localStorage.setItem('lr_s',JSON.stringify(st.slice(0,15)));stxt.value='';simg.value='';showS()};if(f){const r=new FileReader();r.onload=()=>go(r.result);r.readAsDataURL(f)}else if(t)go('')}
-    function showS(){sfeed.innerHTML=st.map(x=>`<div style="margin:8px 0;padding:8px;background:#090e1a;border-radius:10px">${x.t||''}${x.u?`<img src="${x.u}" style="width:100%;border-radius:8px;margin-top:6px">`:''}</div>`).join('')}
-    eimg.onchange=()=>{const f=eimg.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{img=new Image();img.onload=drawC;img.src=r.result};r.readAsDataURL(f)}
-    function drawC(){const x=cv.getContext('2d');x.clearRect(0,0,600,320);if(img)x.drawImage(img,0,0,600,320);if(etxt.value){x.font='bold 26px system-ui';x.fillStyle='#fff';x.fillText(etxt.value,24,285)}}
-    function dlC(){const a=document.createElement('a');a.download='larrr.png';a.href=cv.toDataURL();a.click()}
-    function askA(){const q=aq.value.trim();if(!q)return;aout.innerHTML=`<p><b>Kai:</b> ${q}</p><p><b>LARRR AI:</b> Duba cikakken bayani a <a href="https://www.google.com/search?q=${encodeURIComponent(q)}" target="_blank" style="color:#67e8f9">Google</a>.</p>`}
-    setT(localStorage.getItem('lr_t')||'');pname.value=localStorage.getItem('lr_p')||'DAN KANO ONTOP';showS();
+    const DB = JSON.parse(localStorage.getItem('larrr_v1') || '{"theme":"","profile":{},"creator":[],"status":[],"drafts":[],"blocked":[]}');
+    const saveDB = () => localStorage.setItem('larrr_v1', JSON.stringify(DB));
+    const esc = s => String(s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+    function setTheme(t){ DB.theme=t; document.body.className=t; saveDB(); }
+    function openTab(id,btn){
+      document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+      document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));
+      document.getElementById(id).classList.add('active'); btn.classList.add('active');
+    }
+    function saveProfile(){
+      DB.profile={name:pName.value.trim()||'DAN KANO ONTOP',age:pAge.value.trim(),city:pCity.value.trim(),bio:pBio.value.trim()};
+      saveDB(); renderAll();
+    }
+    function addCreator(){
+      if(!cTitle.value.trim()) return;
+      DB.creator.unshift({title:cTitle.value.trim(),link:cLink.value.trim()});
+      cTitle.value=''; cLink.value=''; saveDB(); renderAll();
+    }
+    function postStatus(isDraft){
+      const t=sText.value.trim(), f=sAudio.files[0];
+      const finish = aud => {
+        const entry={text:t,aud,time:new Date().toLocaleTimeString()};
+        if(isDraft || !navigator.onLine) DB.drafts.unshift(entry);
+        else DB.status.unshift(entry);
+        sText.value=''; sAudio.value=''; saveDB(); renderAll();
+      };
+      if(f){ const r=new FileReader(); r.onload=()=>finish(r.result); r.readAsDataURL(f); }
+      else if(t) finish('');
+    }
+    function flushDrafts(){
+      if(!navigator.onLine || !DB.drafts.length) return;
+      DB.status = DB.drafts.concat(DB.status); DB.drafts=[]; saveDB(); renderAll();
+    }
+    function clearDrafts(){ DB.drafts=[]; saveDB(); renderAll(); }
+    function blockUser(){
+      if(!bUser.value.trim()) return;
+      DB.blocked.unshift(bUser.value.trim()); bUser.value=''; saveDB(); renderAll();
+    }
+    function exportBackup(){ backupBox.value = JSON.stringify(DB, null, 2); }
+    function copyPrompt(){
+      const q = aiImgPrompt.value.trim() || 'Gyara hotona ya yi kyau';
+      aiPromptOut.textContent = `Prompt: ${q} — realistic lighting, high detail, keep face identity.`;
+    }
+    function renderAll(){
+      setTheme(DB.theme||'');
+      const p=DB.profile||{};
+      pName.value=p.name||'DAN KANO ONTOP'; pAge.value=p.age||''; pCity.value=p.city||''; pBio.value=p.bio||'';
+      pView.textContent = `${p.name||'DAN KANO ONTOP'} • ${p.age||'-'} yrs • ${p.city||'-'} • ${p.bio||''}`;
+      cList.innerHTML = DB.creator.map(x=>`<div class="item"><b>${esc(x.title)}</b><div class="muted">${esc(x.link)}</div></div>`).join('');
+      const allS = DB.status.map(x=>({...x,tag:'Live'})).concat(DB.drafts.map(x=>({...x,tag:'Draft (Offline)'})));
+      sList.innerHTML = allS.map(x=>`<div class="item"><span class="badge">${x.tag}</span> <span class="muted">${esc(x.time)}</span><div>${esc(x.text)}</div>${x.aud?`<audio controls src="${x.aud}" style="width:100%;margin-top:6px"></audio>`:''}</div>`).join('');
+      bList.textContent = DB.blocked.length ? 'An toshe: '+DB.blocked.join(', ') : 'Babu wanda aka toshe.';
+    }
+    function syncNet(){
+      netBadge.textContent = navigator.onLine ? 'Online • Sync Ready' : 'Offline • Draft Mode';
+      if(navigator.onLine) flushDrafts();
+    }
+    window.addEventListener('online', syncNet); window.addEventListener('offline', syncNet);
+    syncNet(); renderAll();
   </script>
 </body>
 </html>
